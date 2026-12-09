@@ -46,7 +46,10 @@ nav a.navcta:hover{background:#fff;color:#000}
 .tags{position:absolute;bottom:0;left:0;right:0;display:flex;list-style:none;overflow-x:auto;border-top:1px solid rgba(255,255,255,.2);background:rgba(7,7,10,.7)}
 .tags li{flex:1;min-width:max-content;padding:16px 22px;text-align:center;font:700 15px "Barlow Condensed",sans-serif;letter-spacing:3px;text-transform:uppercase;border-right:1px solid rgba(255,255,255,.12)}
 
-.sec{padding:110px 0}
+.sec{padding:calc(var(--h) + 60px) 0 90px;min-height:80svh}
+.off{display:none!important}
+main>section:not(.off){animation:pg .4s ease}
+@keyframes pg{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .alt{background:var(--graphite)}
 .wrap{max-width:1320px;margin:auto;padding:0 22px}
 .split{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:start}
@@ -136,7 +139,7 @@ dialog p{margin-top:12px;font:700 20px "Barlow Condensed",sans-serif;letter-spac
 
 @media(max-width:900px){
 .split,.fields{grid-template-columns:1fr}
-.sec{padding:76px 0}
+.sec{padding:calc(var(--h) + 36px) 0 60px}
 #menuBtn{display:block}
 nav{position:fixed;inset:var(--h) 0 0 0;background:var(--black);flex-direction:column;justify-content:center;gap:30px;transform:translateX(100%);transition:.35s}
 nav a{font-size:22px}
@@ -145,3 +148,5 @@ nav.open{transform:none}
 #menuBtn[aria-expanded=true] span:last-child{transform:translateY(-4.5px) rotate(-45deg)}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal,.hero-in>*{opacity:1;transform:none}}
+
+#newsletter{padding:70px 0;min-height:0}
