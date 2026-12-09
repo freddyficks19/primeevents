@@ -1,0 +1,162 @@
+/* =====================================================
+   PRIME EVENTS: CONFIGURATION (edit this block only)
+   ===================================================== */
+const CONFIG = {
+  whatsapp: "27602413571",                 // country code + number, no + or spaces
+  email: "primeevents76@gmail.com",
+  formEndpoint: "",                        // Formspree URL, e.g. "https://formspree.io/f/xxxxxxx". Empty = opens the visitor's email app instead
+  heroVideo: "",                           // optional MP4 path, e.g. "assets/hero.mp4"
+  showreelEmbed: "",                       // optional, e.g. "https://www.youtube.com/embed/VIDEO_ID"
+  projects: [                              // replace titles, categories and images with your real projects
+    { title: "Outdoor event lighting", cat: "Lighting", img: "https://d3tzmkqmowd0b7.cloudfront.net/media/photos/20260909_180951.jpg" },
+    { title: "Live event production", cat: "Staging", img: "https://d3tzmkqmowd0b7.cloudfront.net/media/photos/20260909_191230.jpg" },
+    { title: "Event production", cat: "Sound", img: "https://d3tzmkqmowd0b7.cloudfront.net/media/photos/20260506_160240.jpg" },
+    { title: "[Project name: placeholder]", cat: "LED & Video", img: "https://d3tzmkqmowd0b7.cloudfront.net/media/photos/20260909_191230.jpg" },
+    { title: "[Project name: placeholder]", cat: "Lighting", img: "https://d3tzmkqmowd0b7.cloudfront.net/media/photos/20260506_160240.jpg" },
+    { title: "[Project name: placeholder]", cat: "Staging", img: "https://d3tzmkqmowd0b7.cloudfront.net/media/photos/20260909_180951.jpg" }
+  ]
+};
+
+(() => {
+  "use strict";
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  /* Contact links from config */
+  const waBase = "https://wa.me/" + CONFIG.whatsapp;
+  ["waLink", "waFloat"].forEach(id => { $("#" + id).href = waBase; });
+  $("#mailLink").href = "mailto:" + CONFIG.email;
+  $("#mailLink").textContent = CONFIG.email;
+
+  /* Hero video (optional) */
+  if (CONFIG.heroVideo) {
+    const v = document.createElement("video");
+    Object.assign(v, { src: CONFIG.heroVideo, autoplay: true, muted: true, loop: true, playsInline: true });
+    v.setAttribute("aria-hidden", "true");
+    $(".hero").insertBefore(v, $(".shade"));
+  }
+  if (CONFIG.showreelEmbed) {
+    const f = document.createElement("iframe");
+    f.src = CONFIG.showreelEmbed; f.title = "Prime Events showreel"; f.loading = "lazy"; f.allowFullscreen = true;
+    $("#video").replaceChildren(f);
+  }
+
+  /* Header + mobile menu */
+  const header = $("header"), menu = $("#menu"), btn = $("#menuBtn");
+  const onScroll = () => header.classList.toggle("solid", scrollY > 40);
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  const setMenu = open => { menu.classList.toggle("open", open); btn.setAttribute("aria-expanded", open); };
+  btn.addEventListener("click", () => setMenu(!menu.classList.contains("open")));
+  $$("#menu a").forEach(a => a.addEventListener("click", () => setMenu(false)));
+  addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
+
+  /* Active nav link */
+  const links = $$("#menu a:not(.navcta)");
+  const spy = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
+  }), { rootMargin: "-45% 0px -50% 0px" });
+  $$("main section[id]").forEach(s => spy.observe(s));
+
+  /* Scroll reveal */
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  }), { threshold: .12 });
+  $$(".reveal").forEach((el, i) => { el.style.transitionDelay = (i % 3) * 90 + "ms"; io.observe(el); });
+
+  /* Portfolio: filters + lightbox */
+  const gallery = $("#gallery"), filters = $(".filters"), lb = $("#lightbox");
+  const cats = ["All", ...new Set(CONFIG.projects.map(p => p.cat))];
+  cats.forEach((c, i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = c; b.setAttribute("aria-pressed", i === 0);
+    b.addEventListener("click", () => {
+      $$("button", filters).forEach(x => x.setAttribute("aria-pressed", x === b));
+      $$(".proj", gallery).forEach(p => p.classList.toggle("hide", c !== "All" && p.dataset.cat !== c));
+    });
+    filters.appendChild(b);
+  });
+  CONFIG.projects.forEach(p => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "proj"; b.dataset.cat = p.cat;
+    b.setAttribute("aria-label", "Enlarge: " + p.title);
+    const img = new Image(); img.src = p.img; img.alt = p.title; img.loading = "lazy";
+    img.addEventListener("error", () => img.remove());
+    const cap = document.createElement("span");
+    const sm = document.createElement("small"); sm.textContent = p.cat;
+    cap.append(sm, p.title);
+    b.append(img, cap);
+    b.addEventListener("click", () => {
+      $("img", lb).src = p.img; $("img", lb).alt = p.title; $("p", lb).textContent = p.title + " · " + p.cat;
+      lb.showModal();
+    });
+    gallery.appendChild(b);
+  });
+  $("#lbClose").addEventListener("click", () => lb.close());
+  lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });
+
+  /* Quote / contact form */
+  const form = $("#quoteForm"), msg = $("#formMsg"), send = $("#sendBtn");
+  $("#f-date").min = new Date().toISOString().split("T")[0];
+  const say = (t, cls) => { msg.textContent = t; msg.className = cls || ""; };
+
+  function collect() {
+    const v = n => form.elements[n].value.trim();
+    return {
+      name: v("name"), email: v("email"), phone: v("phone"), event_type: v("event_type"),
+      date: v("date"), guests: v("guests"), venue: v("venue"), message: v("message"),
+      services: $$("input[name=svc]:checked", form).map(c => c.value).join(", ")
+    };
+  }
+  function validate(d) {
+    let first = null;
+    $$("[required]", form).forEach(f => {
+      const bad = !f.value.trim() || (f.type === "email" && !/^\S+@\S+\.\S+$/.test(f.value));
+      f.setAttribute("aria-invalid", bad);
+      if (bad && !first) first = f;
+    });
+    if (first) { say("Please complete the highlighted fields.", "err"); first.focus(); return false; }
+    if (!d.services) { say("Please choose at least one service.", "err"); return false; }
+    return true;
+  }
+  const summary = d => `Quote request - Prime Events
+Name: ${d.name}
+Email: ${d.email}
+Phone: ${d.phone}
+Event: ${d.event_type}
+Date: ${d.date}
+Guests: ${d.guests || "-"}
+Venue: ${d.venue}
+Services: ${d.services}
+Details: ${d.message || "-"}`;
+
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const d = collect();
+    if (!validate(d)) return;
+    send.disabled = true; say("Sending...");
+    try {
+      if (CONFIG.formEndpoint) {
+        const r = await fetch(CONFIG.formEndpoint, {
+          method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify(d)
+        });
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        say("Thank you! Your request has been sent. We'll be in touch shortly.", "ok");
+        form.reset();
+      } else {
+        location.href = "mailto:" + CONFIG.email + "?subject=" + encodeURIComponent("Quote request: " + d.event_type) + "&body=" + encodeURIComponent(summary(d));
+        say("Your email app has opened with the details. Press Send there to finish.", "ok");
+      }
+    } catch (err) {
+      console.error(err);
+      say("Sorry, that didn't send. Please use WhatsApp or email us directly.", "err");
+    } finally { send.disabled = false; }
+  });
+
+  $("#waBtn").addEventListener("click", () => {
+    const d = collect();
+    if (!validate(d)) return;
+    window.open(waBase + "?text=" + encodeURIComponent(summary(d)), "_blank", "noopener");
+    say("WhatsApp opened. Press Send there to finish.", "ok");
+  });
+})();
