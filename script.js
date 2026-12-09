@@ -1,165 +1,212 @@
-:root{--black:#07070a;--graphite:#14141a;--graphite2:#1d1d25;--white:#fff;--orange:#ff5a00;--mute:#a9a9b6;--line:#2b2b35;--h:72px}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:var(--h)}
-body{font:16px/1.65 Inter,Arial,sans-serif;background:var(--black);color:var(--white);overflow-x:hidden}
-img{max-width:100%;display:block}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
-.skip{position:absolute;left:-999px;background:var(--orange);color:#000;padding:10px 16px;z-index:200}
-.skip:focus{left:10px;top:10px}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-h1,h2,h3,.logo,.btn,.eyebrow,.card span,.steps b{font-family:"Barlow Condensed",Impact,"Arial Narrow",sans-serif}
-h1,h2{text-transform:uppercase;line-height:.95;font-weight:800}
-h2{font-size:clamp(40px,7vw,84px);margin-bottom:34px}
-h3{font-size:24px;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
-.eyebrow{color:var(--orange);font-weight:700;letter-spacing:4px;text-transform:uppercase;font-size:15px;margin-bottom:14px}
-.ph{color:var(--mute);font-style:italic;border:1px dashed var(--line);padding:2px 8px;display:inline-block;border-radius:4px}
-header{position:fixed;inset:0 0 auto 0;z-index:100;height:var(--h);transition:.3s;background:linear-gradient(rgba(7,7,10,.85),transparent)}
-header.solid{background:rgba(7,7,10,.96);border-bottom:1px solid var(--line)}
-.bar{max-width:1320px;height:100%;margin:auto;padding:0 22px;display:flex;align-items:center;justify-content:space-between}
-.logo{font-size:30px;font-weight:800;letter-spacing:2px;text-decoration:none}
-.logo b{color:var(--orange);font-weight:800}
-nav{display:flex;gap:26px;align-items:center}
-nav a{text-decoration:none;font-size:13px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#ddd;position:relative}
-nav a:hover,nav a.on{color:var(--orange)}
-nav a.navcta{background:var(--orange);color:#000;padding:10px 18px;border-radius:3px}
-nav a.navcta:hover{background:#fff;color:#000}
-#menuBtn{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer}
-#menuBtn span{display:block;height:2px;background:#fff;margin:7px 8px;transition:.3s}
-.btn{display:inline-block;font-weight:700;font-size:17px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;padding:15px 30px;border:2px solid var(--orange);border-radius:3px;cursor:pointer;color:#fff;background:transparent;transition:.25s}
-.btn.solid{background:var(--orange);color:#000}
-.btn:hover{background:#fff;border-color:#fff;color:#000;transform:translateY(-3px)}
-.btn:disabled{opacity:.6;cursor:wait}
-.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+/* =====================================================
+   PRIME EVENTS: CONFIGURATION (edit this block only)
+   ===================================================== */
+const CONFIG = {
+  whatsapp: "27602413571",                 // country code + number, no + or spaces
+  email: "primeevents76@gmail.com",
+  formEndpoint: "",                        // Formspree URL, e.g. "https://formspree.io/f/xxxxxxx". Empty = opens the visitor's email app instead
+  chatApi: "",                             // optional AI/RAG endpoint. Empty = built-in answers
+  heroVideo: "",                           // optional MP4 path, e.g. "assets/hero.mp4"
+  showreelEmbed: "",                       // optional, e.g. "https://www.youtube.com/embed/VIDEO_ID"
+  projects: [                              // replace titles, categories and images with your real projects
+    { title: "Outdoor event lighting", cat: "Lighting", img: "https://d3tzmkqmowd0b7.cloudfront.net/media/photos/20260909_180951.jpg" },
+    { title: "Live event production", cat: "Staging", img: "https://d3tzmkqmowd0b7.cloudfront.net/media/photos/20260909_191230.jpg" },
+    { title: "Event production", cat: "Sound", img: "https://d3tzmkqmowd0b7.cloudfront.net/media/photos/20260506_160240.jpg" },
+    { title: "[Project name: placeholder]", cat: "LED & Video", img: "https://d3tzmkqmowd0b7.cloudfront.net/media/photos/20260909_191230.jpg" },
+    { title: "[Project name: placeholder]", cat: "Lighting", img: "https://d3tzmkqmowd0b7.cloudfront.net/media/photos/20260506_160240.jpg" },
+    { title: "[Project name: placeholder]", cat: "Staging", img: "https://d3tzmkqmowd0b7.cloudfront.net/media/photos/20260909_180951.jpg" }
+  ]
+};
 
-.hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden}
-.hero-img,.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:zoom 22s ease-out forwards}
-@keyframes zoom{from{transform:scale(1.12)}to{transform:scale(1)}}
-.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,7,10,.92),rgba(7,7,10,.45) 70%,rgba(7,7,10,.65)),linear-gradient(transparent 60%,var(--black))}
-.hero-in{position:relative;max-width:1320px;margin:auto;padding:120px 22px 110px;width:100%}
-.hero h1{font-size:clamp(48px,9.5vw,138px);margin-bottom:26px}
-.hero h1 em{font-style:normal;color:var(--orange)}
-.intro{max-width:560px;font-size:18px;color:#d6d6de}
-.hero-in>*{opacity:0;transform:translateY(30px);animation:up .9s forwards}
-.hero-in>:nth-child(2){animation-delay:.15s}.hero-in>:nth-child(3){animation-delay:.3s}.hero-in>:nth-child(4){animation-delay:.45s}
-@keyframes up{to{opacity:1;transform:none}}
-.tags{position:absolute;bottom:0;left:0;right:0;display:flex;list-style:none;overflow-x:auto;border-top:1px solid rgba(255,255,255,.2);background:rgba(7,7,10,.7)}
-.tags li{flex:1;min-width:max-content;padding:16px 22px;text-align:center;font:700 15px "Barlow Condensed",sans-serif;letter-spacing:3px;text-transform:uppercase;border-right:1px solid rgba(255,255,255,.12)}
+(() => {
+  "use strict";
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-.sec{padding:calc(var(--h) + 60px) 0 90px;min-height:80svh}
-.off{display:none!important}
-main>section:not(.off){animation:pg .4s ease}
-@keyframes pg{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.alt{background:var(--graphite)}
-.wrap{max-width:1320px;margin:auto;padding:0 22px}
-.split{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:start}
-.split p{color:var(--mute);margin-bottom:16px}
-.panel{background:var(--graphite2);border:1px solid var(--line);border-radius:6px;padding:34px}
-.alt .panel{background:var(--black)}
-.panel h3{color:var(--orange);margin:0 0 8px}
-.panel h3:not(:first-child){margin-top:24px}
-.ticks{list-style:none}
-.ticks li{padding:9px 0;border-bottom:1px solid var(--line)}
-.ticks li::before{content:"▸";color:var(--orange);margin-right:10px}
+  /* Contact links from config */
+  const waBase = "https://wa.me/" + CONFIG.whatsapp;
+  ["waLink", "waFloat"].forEach(id => { $("#" + id).href = waBase; });
+  $("#mailLink").href = "mailto:" + CONFIG.email;
+  $("#mailLink").textContent = CONFIG.email;
 
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
-.card{background:var(--black);border:1px solid var(--line);border-radius:6px;padding:34px;position:relative;overflow:hidden;transition:.35s}
-.card::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:0;background:var(--orange);transition:.4s}
-.card:hover{transform:translateY(-8px);border-color:var(--orange)}
-.card:hover::after{width:100%}
-.card span{font-size:54px;font-weight:800;color:var(--orange);opacity:.9;line-height:1}
-.card h3{margin:10px 0}
-.card p{color:var(--mute)}
-.eq .card{min-height:170px}
-.note{margin-bottom:26px}
+  /* Hero video (optional) */
+  if (CONFIG.heroVideo) {
+    const v = document.createElement("video");
+    Object.assign(v, { src: CONFIG.heroVideo, autoplay: true, muted: true, loop: true, playsInline: true });
+    v.setAttribute("aria-hidden", "true");
+    $(".hero").insertBefore(v, $(".shade"));
+  }
+  if (CONFIG.showreelEmbed) {
+    const f = document.createElement("iframe");
+    f.src = CONFIG.showreelEmbed; f.title = "Prime Events showreel"; f.loading = "lazy"; f.allowFullscreen = true;
+    $("#video").replaceChildren(f);
+  }
 
-.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
-.filters button{font:700 15px "Barlow Condensed",sans-serif;letter-spacing:2px;text-transform:uppercase;padding:10px 20px;border:2px solid var(--line);background:none;color:#fff;border-radius:40px;cursor:pointer;transition:.2s}
-.filters button:hover{border-color:var(--orange)}
-.filters button[aria-pressed=true]{background:var(--orange);border-color:var(--orange);color:#000}
-.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
-.proj{position:relative;aspect-ratio:4/3;border:0;padding:0;cursor:pointer;overflow:hidden;border-radius:6px;background:linear-gradient(150deg,var(--orange),var(--graphite2));color:#fff;text-align:left}
-.proj img{width:100%;height:100%;object-fit:cover;transition:.6s}
-.proj:hover img{transform:scale(1.08)}
-.proj span{position:absolute;inset:auto 0 0;padding:44px 18px 16px;background:linear-gradient(transparent,rgba(0,0,0,.9));font:700 20px "Barlow Condensed",sans-serif;letter-spacing:1px;text-transform:uppercase}
-.proj small{display:block;color:var(--orange);font-size:13px;letter-spacing:2px}
-.proj.hide{display:none}
-.showcase{margin-top:70px}
-.video{aspect-ratio:16/9;margin-top:16px;border:1px solid var(--line);border-radius:6px;background:var(--graphite);display:grid;place-content:center;justify-items:center;gap:16px;text-align:center;overflow:hidden;position:relative}
-.video iframe,.video video{position:absolute;inset:0;width:100%;height:100%;border:0}
-.video p{color:var(--mute)}
+  /* Header + mobile menu */
+  const header = $("header"), menu = $("#menu"), btn = $("#menuBtn");
+  const onScroll = () => header.classList.toggle("solid", scrollY > 40);
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  const setMenu = open => { menu.classList.toggle("open", open); btn.setAttribute("aria-expanded", open); };
+  btn.addEventListener("click", () => setMenu(!menu.classList.contains("open")));
+  $$("#menu a").forEach(a => a.addEventListener("click", () => setMenu(false)));
+  addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
 
-.steps{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line)}
-.steps li{padding:34px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
-.steps b{font-size:60px;color:var(--orange);line-height:1}
-.steps h3{margin:8px 0}.steps p{color:var(--mute)}
-.logos{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:30px}
-.logos div{padding:40px 10px;text-align:center;border-radius:6px}
-blockquote.card p{font-size:20px;margin-bottom:14px}
-blockquote footer{color:var(--mute);font-size:14px}
+  /* Page router: one page at a time, switched by the #hash */
+  const PAGES = ["home", "about", "services", "work", "equipment", "process", "clients", "contact"];
+  const links = $$("#menu a:not(.navcta)");
+  function route() {
+    const raw = location.hash.slice(1);
+    if (raw && !PAGES.includes(raw)) return;       // ignore anchors like #main
+    const id = raw || "home";
+    $$("main > section").forEach(sec => {
+      const show = sec.id === id || (id === "contact" && sec.id === "newsletter");
+      sec.classList.toggle("off", !show);
+    });
+    links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + id));
+    document.title = (id === "home" ? "" : id[0].toUpperCase() + id.slice(1) + " | ") + "Prime Events";
+    window.scrollTo({ top: 0, behavior: "instant" });
+    $$(".reveal", $("#" + id)).forEach(el => el.classList.add("in"));
+  }
+  addEventListener("hashchange", route);
+  route();
 
-.details{list-style:none;margin:20px 0}
-.details li{display:flex;flex-direction:column;padding:14px 0;border-bottom:1px solid var(--line)}
-.details b{color:var(--orange);font:700 14px "Barlow Condensed",sans-serif;letter-spacing:3px;text-transform:uppercase}
-.details a{font-size:20px}
-.social{display:flex;gap:10px;flex-wrap:wrap}
-.social a{border:1px solid var(--line);padding:8px 16px;border-radius:40px;text-decoration:none;font-size:14px;font-weight:600}
-.social a:hover{border-color:var(--orange);color:var(--orange)}
-.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
-.full{grid-column:1/-1}
-label,legend{display:block;font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
-fieldset{border:0}
-input,select,textarea{width:100%;font:16px Inter,Arial,sans-serif;padding:13px;border-radius:4px;border:1px solid var(--line);background:var(--black);color:#fff}
-input:focus,select:focus,textarea:focus{border-color:var(--orange);outline:none}
-input[aria-invalid=true],select[aria-invalid=true]{border-color:#ff4d4d}
-textarea{min-height:110px;resize:vertical}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips label{display:flex;gap:8px;align-items:center;margin:0;padding:9px 14px;border:1px solid var(--line);border-radius:40px;text-transform:none;letter-spacing:0;font-size:14px;color:#fff;cursor:pointer}
-.chips label:has(input:checked){background:var(--orange);border-color:var(--orange);color:#000}
-.chips input{width:auto;accent-color:#000}
-#formMsg{margin-top:16px;font-weight:600}
-#formMsg.err{color:#ff7b7b}#formMsg.ok{color:#6be08a}
-.news{text-align:center;max-width:760px}
-.news p{color:var(--mute);margin-bottom:24px}
-.news form{display:flex;gap:10px;flex-wrap:wrap}
-.news input{flex:1 1 200px}
+  /* Scroll reveal */
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  }), { threshold: .12 });
+  $$(".reveal").forEach((el, i) => { el.style.transitionDelay = (i % 3) * 90 + "ms"; io.observe(el); });
 
-footer{padding:40px 22px;text-align:center;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
-footer .logo{display:block;color:#fff;margin-bottom:6px}
-footer a{color:var(--orange)}
-.wa{position:fixed;right:16px;bottom:16px;z-index:90;background:#25D366;color:#000;font-weight:700;text-decoration:none;padding:13px 20px;border-radius:50px;box-shadow:0 6px 20px rgba(0,0,0,.5)}
-dialog{border:0;background:transparent;color:#fff;max-width:94vw;max-height:94vh;margin:auto;text-align:center}
-dialog::backdrop{background:rgba(0,0,0,.92)}
-dialog img{max-height:80vh;margin:auto;border-radius:6px}
-dialog p{margin-top:12px;font:700 20px "Barlow Condensed",sans-serif;letter-spacing:2px;text-transform:uppercase}
-#lbClose{position:absolute;top:-6px;right:-6px;background:var(--orange);border:0;width:44px;height:44px;border-radius:50%;font-size:18px;cursor:pointer}
+  /* Portfolio: filters + lightbox */
+  const gallery = $("#gallery"), filters = $(".filters"), lb = $("#lightbox");
+  const cats = ["All", ...new Set(CONFIG.projects.map(p => p.cat))];
+  cats.forEach((c, i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = c; b.setAttribute("aria-pressed", i === 0);
+    b.addEventListener("click", () => {
+      $$("button", filters).forEach(x => x.setAttribute("aria-pressed", x === b));
+      $$(".proj", gallery).forEach(p => p.classList.toggle("hide", c !== "All" && p.dataset.cat !== c));
+    });
+    filters.appendChild(b);
+  });
+  CONFIG.projects.forEach(p => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "proj"; b.dataset.cat = p.cat;
+    b.setAttribute("aria-label", "Enlarge: " + p.title);
+    const img = new Image(); img.src = p.img; img.alt = p.title; img.loading = "lazy";
+    img.addEventListener("error", () => img.remove());
+    const cap = document.createElement("span");
+    const sm = document.createElement("small"); sm.textContent = p.cat;
+    cap.append(sm, p.title);
+    b.append(img, cap);
+    b.addEventListener("click", () => {
+      $("img", lb).src = p.img; $("img", lb).alt = p.title; $("p", lb).textContent = p.title + " · " + p.cat;
+      lb.showModal();
+    });
+    gallery.appendChild(b);
+  });
+  $("#lbClose").addEventListener("click", () => lb.close());
+  lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });
 
-.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s,transform .8s}
-.reveal.in{opacity:1;transform:none}
+  /* Quote / contact form */
+  const form = $("#quoteForm"), msg = $("#formMsg"), send = $("#sendBtn");
+  $("#f-date").min = new Date().toISOString().split("T")[0];
+  const say = (t, cls) => { msg.textContent = t; msg.className = cls || ""; };
 
-@media(max-width:900px){
-.split,.fields{grid-template-columns:1fr}
-.sec{padding:calc(var(--h) + 36px) 0 60px}
-#menuBtn{display:block}
-nav{position:fixed;inset:var(--h) 0 0 0;background:var(--black);flex-direction:column;justify-content:center;gap:30px;transform:translateX(100%);transition:.35s}
-nav a{font-size:22px}
-nav.open{transform:none}
-#menuBtn[aria-expanded=true] span:first-child{transform:translateY(4.5px) rotate(45deg)}
-#menuBtn[aria-expanded=true] span:last-child{transform:translateY(-4.5px) rotate(-45deg)}
-}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal,.hero-in>*{opacity:1;transform:none}}
+  function collect() {
+    const v = n => form.elements[n].value.trim();
+    return {
+      name: v("name"), email: v("email"), phone: v("phone"), event_type: v("event_type"),
+      date: v("date"), guests: v("guests"), venue: v("venue"), message: v("message"),
+      services: $$("input[name=svc]:checked", form).map(c => c.value).join(", ")
+    };
+  }
+  function validate(d) {
+    let first = null;
+    $$("[required]", form).forEach(f => {
+      const bad = !f.value.trim() || (f.type === "email" && !/^\S+@\S+\.\S+$/.test(f.value));
+      f.setAttribute("aria-invalid", bad);
+      if (bad && !first) first = f;
+    });
+    if (first) { say("Please complete the highlighted fields.", "err"); first.focus(); return false; }
+    if (!d.services) { say("Please choose at least one service.", "err"); return false; }
+    return true;
+  }
+  const summary = d => `Quote request - Prime Events
+Name: ${d.name}
+Email: ${d.email}
+Phone: ${d.phone}
+Event: ${d.event_type}
+Date: ${d.date}
+Guests: ${d.guests || "-"}
+Venue: ${d.venue}
+Services: ${d.services}
+Details: ${d.message || "-"}`;
 
-#newsletter{padding:70px 0;min-height:0}
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const d = collect();
+    if (!validate(d)) return;
+    send.disabled = true; say("Sending...");
+    try {
+      if (CONFIG.formEndpoint) {
+        const r = await fetch(CONFIG.formEndpoint, {
+          method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify(d)
+        });
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        say("Thank you! Your request has been sent. We'll be in touch shortly.", "ok");
+        form.reset();
+      } else {
+        location.href = "mailto:" + CONFIG.email + "?subject=" + encodeURIComponent("Quote request: " + d.event_type) + "&body=" + encodeURIComponent(summary(d));
+        say("Your email app has opened with the details. Press Send there to finish.", "ok");
+      }
+    } catch (err) {
+      console.error(err);
+      say("Sorry, that didn't send. Please use WhatsApp or email us directly.", "err");
+    } finally { send.disabled = false; }
+  });
 
-#chatBtn{position:fixed;left:16px;bottom:16px;z-index:90;background:var(--orange);color:#000;border:0;border-radius:50px;padding:13px 20px;font:700 15px Inter,Arial,sans-serif;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.5)}
-#chatBox{display:none;position:fixed;left:16px;bottom:74px;z-index:95;width:340px;max-width:calc(100% - 32px);height:460px;max-height:calc(100svh - 100px);background:#fff;color:#111;border-radius:14px;flex-direction:column;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.6)}
-#chatBox.open{display:flex}
-#chatHead{background:var(--black);color:var(--orange);padding:14px 16px;font-weight:700;display:flex;justify-content:space-between}
-#chatHead button{background:none;border:0;color:#fff;font-size:18px;cursor:pointer}
-#chatMsgs{flex:1;overflow-y:auto;padding:12px;font-size:14px}
-#chatMsgs p{margin-bottom:10px;white-space:pre-wrap}
-#chatQuick{display:flex;flex-wrap:wrap;gap:6px;padding:6px 10px}
-#chatQuick button{border:1px solid #ccc;background:#f4f4f4;border-radius:30px;padding:5px 11px;font-size:12px;cursor:pointer;color:#111}
-#chatForm{display:flex;gap:8px;padding:10px;border-top:1px solid #ddd}
-#chatForm input{flex:1;min-width:0;background:#fff;color:#111;border:1px solid #ccc;padding:10px}
-#chatForm button{background:var(--orange);border:0;border-radius:6px;font-weight:700;padding:0 14px;cursor:pointer}
+  $("#waBtn").addEventListener("click", () => {
+    const d = collect();
+    if (!validate(d)) return;
+    window.open(waBase + "?text=" + encodeURIComponent(summary(d)), "_blank", "noopener");
+    say("WhatsApp opened. Press Send there to finish.", "ok");
+  });
+
+  /* Chatbot: built-in answers, or your AI/RAG endpoint if CONFIG.chatApi is set */
+  const cBox = $("#chatBox"), cBtn = $("#chatBtn"), cMsgs = $("#chatMsgs"), cIn = $("#chatIn");
+  const toggleChat = open => { cBox.classList.toggle("open", open); cBtn.setAttribute("aria-expanded", open); if (open) cIn.focus(); };
+  cBtn.addEventListener("click", () => toggleChat(!cBox.classList.contains("open")));
+  $("#chatClose").addEventListener("click", () => toggleChat(false));
+  function say2(who, text) {
+    const p = document.createElement("p"), b = document.createElement("strong");
+    b.textContent = who + ": "; p.append(b, document.createTextNode(text));
+    cMsgs.appendChild(p); cMsgs.scrollTop = cMsgs.scrollHeight; return p;
+  }
+  const FAQ = [
+    [/quote|price|cost|how much|book/, "Open the Contact page and fill in the quote form, or send it straight to us on WhatsApp."],
+    [/light/, "We provide lighting production: stage, ambient and architectural lighting."],
+    [/sound|audio|speaker|dj/, "We provide sound and audio production for speeches, live bands and dance floors."],
+    [/led|screen|video|projection|camera/, "We supply LED screens and video production, including cameras and live video."],
+    [/stag|rig|truss/, "We handle staging and rigging for productions of every size."],
+    [/hire|rent|equipment/, "Equipment hire is available. Contact us with your dates and needs."],
+    [/wedding|corporate|concert|church|event/, "We produce corporate events, concerts, weddings and church events."],
+    [/contact|phone|whatsapp|email|call/, "WhatsApp +" + CONFIG.whatsapp + " or email " + CONFIG.email + "."]
+  ];
+  const local = q => { const h = FAQ.find(([r]) => r.test(q.toLowerCase())); return h ? h[1] : "We do professional event production: lighting, sound, LED and video, staging and technical production. WhatsApp us on +" + CONFIG.whatsapp + " for anything specific."; };
+  async function ask(q) {
+    say2("You", q);
+    const wait = say2("Assistant", "…");
+    let answer = null;
+    if (CONFIG.chatApi) {
+      try {
+        const r = await fetch(CONFIG.chatApi, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: q }) });
+        if (r.ok) { const d = await r.json(); answer = d.answer || d.response || d.message || null; }
+      } catch (err) { console.error(err); }
+    }
+    wait.lastChild.textContent = answer || local(q);
+    cMsgs.scrollTop = cMsgs.scrollHeight;
+  }
+  $("#chatForm").addEventListener("submit", e => { e.preventDefault(); const q = cIn.value.trim(); if (!q) return; cIn.value = ""; ask(q); });
+  $$("#chatQuick button").forEach(b => b.addEventListener("click", () => ask(b.textContent)));
+})();
