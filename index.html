@@ -3,17 +3,259 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Prime Events | Professional Event Production: Lighting, Sound, LED &amp; Staging</title>
-<meta name="description" content="Prime Events is a professional event production company: lighting, sound, video, LED screens, staging and technical production.">
-<meta property="og:title" content="Prime Events | Professional Event Production">
-<meta property="og:description" content="Lighting, sound, video, LED, staging and technical production.">
+<title>Prime Events | Wedding, Church &amp; Live Events, Studio, Podcast &amp; Animation</title>
+<meta name="description" content="Prime Events: more than events. Wedding events, church events and conferences, live production, studio and podcast production, and digital animation in South Africa.">
+<meta property="og:title" content="Prime Events | More than events">
+<meta property="og:description" content="We create experiences and bring ideas to life.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#07070a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Prime Events","description":"Professional event production: lighting, sound, video, LED, staging and technical production.","email":"primeevents76@gmail.com"}</script>
+<style>
+:root{--black:#07070a;--graphite:#14141a;--graphite2:#1d1d25;--white:#fff;--orange:#ff5a00;--mute:#a9a9b6;--line:#2b2b35;--h:72px}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--h)}
+body{font:16px/1.65 Inter,Arial,sans-serif;background:var(--black);color:var(--white);overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.skip{position:absolute;left:-999px;background:var(--orange);color:#000;padding:10px 16px;z-index:200}
+.skip:focus{left:10px;top:10px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+h1,h2,h3,.logo,.btn,.eyebrow,.card span,.steps b{font-family:"Barlow Condensed",Impact,"Arial Narrow",sans-serif}
+h1,h2{text-transform:uppercase;line-height:.95;font-weight:800}
+h2{font-size:clamp(40px,7vw,84px);margin-bottom:34px}
+h3{font-size:24px;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+.eyebrow{color:var(--orange);font-weight:700;letter-spacing:4px;text-transform:uppercase;font-size:15px;margin-bottom:14px}
+.ph{color:var(--mute);font-style:italic;border:1px dashed var(--line);padding:2px 8px;display:inline-block;border-radius:4px}
+header{position:fixed;inset:0 0 auto 0;z-index:100;height:var(--h);transition:.3s;background:linear-gradient(rgba(7,7,10,.85),transparent)}
+header.solid{background:rgba(7,7,10,.96);border-bottom:1px solid var(--line)}
+.bar{max-width:1320px;height:100%;margin:auto;padding:0 22px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:30px;font-weight:800;letter-spacing:2px;text-decoration:none}
+.logo b{color:var(--orange);font-weight:800}
+nav{display:flex;gap:26px;align-items:center}
+nav a{text-decoration:none;font-size:13px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#ddd;position:relative}
+nav a:hover,nav a.on{color:var(--orange)}
+nav a.navcta{background:var(--orange);color:#000;padding:10px 18px;border-radius:3px}
+nav a.navcta:hover{background:#fff;color:#000}
+#menuBtn{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer}
+#menuBtn span{display:block;height:2px;background:#fff;margin:7px 8px;transition:.3s}
+.btn{display:inline-block;font-weight:700;font-size:17px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;padding:15px 30px;border:2px solid var(--orange);border-radius:3px;cursor:pointer;color:#fff;background:transparent;transition:.25s}
+.btn.solid{background:var(--orange);color:#000}
+.btn:hover{background:#fff;border-color:#fff;color:#000;transform:translateY(-3px)}
+.btn:disabled{opacity:.6;cursor:wait}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden}
+.hero-img,.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:zoom 22s ease-out forwards}
+@keyframes zoom{from{transform:scale(1.12)}to{transform:scale(1)}}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,7,10,.92),rgba(7,7,10,.45) 70%,rgba(7,7,10,.65)),linear-gradient(transparent 60%,var(--black))}
+.hero-in{position:relative;max-width:1320px;margin:auto;padding:120px 22px 110px;width:100%}
+.hero h1{font-size:clamp(48px,9.5vw,138px);margin-bottom:26px}
+.hero h1 em{font-style:normal;color:var(--orange)}
+.intro{max-width:560px;font-size:18px;color:#d6d6de}
+.hero-in>*{opacity:0;transform:translateY(30px);animation:up .9s forwards}
+.hero-in>:nth-child(2){animation-delay:.15s}.hero-in>:nth-child(3){animation-delay:.3s}.hero-in>:nth-child(4){animation-delay:.45s}
+@keyframes up{to{opacity:1;transform:none}}
+.tags{position:absolute;bottom:0;left:0;right:0;display:flex;list-style:none;overflow-x:auto;border-top:1px solid rgba(255,255,255,.2);background:rgba(7,7,10,.7)}
+.tags li{flex:1;min-width:max-content;padding:16px 22px;text-align:center;font:700 15px "Barlow Condensed",sans-serif;letter-spacing:3px;text-transform:uppercase;border-right:1px solid rgba(255,255,255,.12)}
+
+.sec{padding:calc(var(--h) + 60px) 0 90px;min-height:80svh}
+.off{display:none!important}
+main>section:not(.off){animation:pg .4s ease}
+@keyframes pg{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.alt{background:var(--graphite)}
+.wrap{max-width:1320px;margin:auto;padding:0 22px}
+.split{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:start}
+.split p{color:var(--mute);margin-bottom:16px}
+.panel{background:var(--graphite2);border:1px solid var(--line);border-radius:6px;padding:34px}
+.alt .panel{background:var(--black)}
+.panel h3{color:var(--orange);margin:0 0 8px}
+.panel h3:not(:first-child){margin-top:24px}
+.ticks{list-style:none}
+.ticks li{padding:9px 0;border-bottom:1px solid var(--line)}
+.ticks li::before{content:"▸";color:var(--orange);margin-right:10px}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.card{background:var(--black);border:1px solid var(--line);border-radius:6px;padding:34px;position:relative;overflow:hidden;transition:.35s}
+.card::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:0;background:var(--orange);transition:.4s}
+.card:hover{transform:translateY(-8px);border-color:var(--orange)}
+.card:hover::after{width:100%}
+.card span{font-size:54px;font-weight:800;color:var(--orange);opacity:.9;line-height:1}
+.card h3{margin:10px 0}
+.card p{color:var(--mute)}
+.eq .card{min-height:170px}
+.note{margin-bottom:26px}
+
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.filters button{font:700 15px "Barlow Condensed",sans-serif;letter-spacing:2px;text-transform:uppercase;padding:10px 20px;border:2px solid var(--line);background:none;color:#fff;border-radius:40px;cursor:pointer;transition:.2s}
+.filters button:hover{border-color:var(--orange)}
+.filters button[aria-pressed=true]{background:var(--orange);border-color:var(--orange);color:#000}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.proj{position:relative;aspect-ratio:4/3;border:0;padding:0;cursor:pointer;overflow:hidden;border-radius:6px;background:linear-gradient(150deg,var(--orange),var(--graphite2));color:#fff;text-align:left}
+.proj img{width:100%;height:100%;object-fit:cover;transition:.6s}
+.proj:hover img{transform:scale(1.08)}
+.proj span{position:absolute;inset:auto 0 0;padding:44px 18px 16px;background:linear-gradient(transparent,rgba(0,0,0,.9));font:700 20px "Barlow Condensed",sans-serif;letter-spacing:1px;text-transform:uppercase}
+.proj small{display:block;color:var(--orange);font-size:13px;letter-spacing:2px}
+.proj.hide{display:none}
+.proj.empty{cursor:default}
+.showcase{margin-top:70px}
+.video{aspect-ratio:16/9;margin-top:16px;border:1px solid var(--line);border-radius:6px;background:var(--graphite);display:grid;place-content:center;justify-items:center;gap:16px;text-align:center;overflow:hidden;position:relative}
+.video iframe,.video video{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video p{color:var(--mute)}
+
+.steps{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.steps li{padding:34px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.steps b{font-size:60px;color:var(--orange);line-height:1}
+.steps h3{margin:8px 0}.steps p{color:var(--mute)}
+.logos{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:30px}
+.logos div{padding:40px 10px;text-align:center;border-radius:6px}
+blockquote.card p{font-size:20px;margin-bottom:14px}
+blockquote footer{color:var(--mute);font-size:14px}
+
+.details{list-style:none;margin:20px 0}
+.details li{display:flex;flex-direction:column;padding:14px 0;border-bottom:1px solid var(--line)}
+.details b{color:var(--orange);font:700 14px "Barlow Condensed",sans-serif;letter-spacing:3px;text-transform:uppercase}
+.details a{font-size:20px}
+.social{display:flex;gap:10px;flex-wrap:wrap}
+.social a{border:1px solid var(--line);padding:8px 16px;border-radius:40px;text-decoration:none;font-size:14px;font-weight:600}
+.social a:hover{border-color:var(--orange);color:var(--orange)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.full{grid-column:1/-1}
+label,legend{display:block;font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+fieldset{border:0}
+input,select,textarea{width:100%;font:16px Inter,Arial,sans-serif;padding:13px;border-radius:4px;border:1px solid var(--line);background:var(--black);color:#fff}
+input:focus,select:focus,textarea:focus{border-color:var(--orange);outline:none}
+input[aria-invalid=true],select[aria-invalid=true]{border-color:#ff4d4d}
+textarea{min-height:110px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{display:flex;gap:8px;align-items:center;margin:0;padding:9px 14px;border:1px solid var(--line);border-radius:40px;text-transform:none;letter-spacing:0;font-size:14px;color:#fff;cursor:pointer}
+.chips label:has(input:checked){background:var(--orange);border-color:var(--orange);color:#000}
+.chips input{width:auto;accent-color:#000}
+#formMsg{margin-top:16px;font-weight:600}
+#formMsg.err{color:#ff7b7b}#formMsg.ok{color:#6be08a}
+.news{text-align:center;max-width:760px}
+.news p{color:var(--mute);margin-bottom:24px}
+.news form{display:flex;gap:10px;flex-wrap:wrap}
+.news input{flex:1 1 200px}
+
+footer{padding:40px 22px;text-align:center;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .logo{display:block;color:#fff;margin-bottom:6px}
+footer a{color:var(--orange)}
+.wa{position:fixed;right:16px;bottom:16px;z-index:90;background:#25D366;color:#000;font-weight:700;text-decoration:none;padding:13px 20px;border-radius:50px;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+dialog{border:0;background:transparent;color:#fff;max-width:94vw;max-height:94vh;margin:auto;text-align:center}
+dialog::backdrop{background:rgba(0,0,0,.92)}
+dialog img{max-height:80vh;margin:auto;border-radius:6px}
+dialog p{margin-top:12px;font:700 20px "Barlow Condensed",sans-serif;letter-spacing:2px;text-transform:uppercase}
+#lbClose{position:absolute;top:-6px;right:-6px;background:var(--orange);border:0;width:44px;height:44px;border-radius:50%;font-size:18px;cursor:pointer}
+
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:900px){
+.split,.fields{grid-template-columns:1fr}
+.sec{padding:calc(var(--h) + 36px) 0 60px}
+#menuBtn{display:block}
+nav{position:fixed;inset:var(--h) 0 0 0;background:var(--black);flex-direction:column;justify-content:center;gap:30px;transform:translateX(100%);transition:.35s}
+nav a{font-size:22px}
+nav.open{transform:none}
+#menuBtn[aria-expanded=true] span:first-child{transform:translateY(4.5px) rotate(45deg)}
+#menuBtn[aria-expanded=true] span:last-child{transform:translateY(-4.5px) rotate(-45deg)}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal,.hero-in>*{opacity:1;transform:none}}
+
+#newsletter{padding:70px 0;min-height:0}
+
+#chatBtn{position:fixed;left:16px;bottom:16px;z-index:90;background:var(--orange);color:#000;border:0;border-radius:50px;padding:13px 20px;font:700 15px Inter,Arial,sans-serif;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+#chatBox{display:none;position:fixed;left:16px;bottom:74px;z-index:95;width:340px;max-width:calc(100% - 32px);height:460px;max-height:calc(100svh - 100px);background:#fff;color:#111;border-radius:14px;flex-direction:column;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+#chatBox.open{display:flex}
+#chatHead{background:var(--black);color:var(--orange);padding:14px 16px;font-weight:700;display:flex;justify-content:space-between}
+#chatHead button{background:none;border:0;color:#fff;font-size:18px;cursor:pointer}
+#chatMsgs{flex:1;overflow-y:auto;padding:12px;font-size:14px}
+#chatMsgs p{margin-bottom:10px;white-space:pre-wrap}
+#chatQuick{display:flex;flex-wrap:wrap;gap:6px;padding:6px 10px}
+#chatQuick button{border:1px solid #ccc;background:#f4f4f4;border-radius:30px;padding:5px 11px;font-size:12px;cursor:pointer;color:#111}
+#chatForm{display:flex;gap:8px;padding:10px;border-top:1px solid #ddd}
+#chatForm input{flex:1;min-width:0;background:#fff;color:#111;border:1px solid #ccc;padding:10px}
+#chatForm button{background:var(--orange);border:0;border-radius:6px;font-weight:700;padding:0 14px;cursor:pointer}
+
+.sub{display:block;font-size:.4em;letter-spacing:3px;margin-top:14px;color:#fff}
+.lead2{color:var(--mute);font-size:19px;margin:-14px 0 28px}
+.cards.big{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.cards.small{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.tagl{color:#fff!important;font-weight:600;margin-bottom:12px}
+.card p+p{margin-top:12px}
+.closing{font:800 clamp(26px,5vw,48px)/1 "Barlow Condensed",Impact,sans-serif;color:#fff;margin-bottom:24px;letter-spacing:1px}
+.closing em{font-style:normal;color:var(--orange)}
+
+/* ===== iPhone-style smoothness: soft corners, glass, spring easing ===== */
+:root{--ease:cubic-bezier(.22,1,.36,1);--r:28px}
+*{-webkit-tap-highlight-color:transparent}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:var(--orange);color:#000}
+header{inset:10px 10px auto 10px;border-radius:26px;background:none!important;border:0!important;height:var(--h)}
+header::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:rgba(20,20,26,.55);border:1px solid rgba(255,255,255,.09);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);box-shadow:0 8px 32px rgba(0,0,0,.35);transition:background .5s var(--ease)}
+header.solid::before{background:rgba(14,14,19,.78)}
+.bar{padding:0 12px 0 22px}
+.logo,#menuBtn{position:relative;z-index:3}
+nav a,.btn,.filters button,.chips label,.card,.proj,.social a{transition:transform .5s var(--ease),background .35s var(--ease),color .35s var(--ease),border-color .35s var(--ease),box-shadow .5s var(--ease)}
+nav a{border-radius:999px;padding:9px 14px}
+nav a:not(.navcta):hover,nav a.on{background:rgba(255,255,255,.09)}
+nav a.on{color:var(--orange)}
+nav a.navcta{border-radius:999px;padding:11px 20px}
+.btn{border-radius:999px;border-width:1.5px}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(255,90,0,.28)}
+.btn:active,.card:active,.proj:active,.filters button:active,.chips label:active,.social a:active{transform:scale(.96)}
+.ph{border-radius:12px}
+.hero{margin:10px;min-height:calc(100svh - 20px);border-radius:36px}
+.tags{left:14px;right:14px;bottom:14px;border:1px solid rgba(255,255,255,.14);border-radius:24px;background:rgba(20,20,26,.5);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.tags li{border-right:0;padding:15px 20px}
+.alt{margin:0 10px;border-radius:36px}
+.card,.panel,.steps li{border-radius:var(--r)}
+.card{box-shadow:0 1px 0 rgba(255,255,255,.04) inset}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.steps{border:0;gap:14px}
+.steps li{border:1px solid var(--line);background:var(--black)}
+.alt .card,.alt .steps li{background:var(--black)}
+input,select,textarea{border-radius:16px;border-width:1.5px;transition:border-color .3s var(--ease),box-shadow .3s var(--ease)}
+input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rgba(255,90,0,.18)}
+.chips label,.filters button{border-radius:999px}
+.proj{border-radius:26px}
+.proj:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.proj img{transition:transform 1s var(--ease)}
+.video,.logos div{border-radius:var(--r)}
+.details li{border-bottom-color:rgba(255,255,255,.08)}
+footer{margin:10px;border:0;border-radius:36px;background:var(--graphite)}
+.wa,#chatBtn{box-shadow:0 10px 30px rgba(0,0,0,.45);transition:transform .5s var(--ease)}
+.wa:hover,#chatBtn:hover{transform:translateY(-3px)}
+.wa:active,#chatBtn:active{transform:scale(.95)}
+#chatBox{border-radius:26px;border:1px solid rgba(255,255,255,.1);box-shadow:0 24px 60px rgba(0,0,0,.6);transform-origin:bottom left}
+#chatBox.open{animation:pop .45s var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.92)}to{opacity:1;transform:none}}
+#chatQuick button,#chatForm input,#chatForm button{border-radius:999px}
+#chatForm input{padding:10px 16px}
+#chatForm button{padding:0 18px}
+dialog img,dialog{border-radius:26px}
+dialog[open]{animation:pop .45s var(--ease)}
+dialog::backdrop{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.skip{border-radius:12px}
+.reveal{transform:translateY(40px) scale(.985);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.reveal.in{transform:none}
+main>section:not(.off){animation:pg .7s var(--ease)}
+@keyframes pg{from{opacity:0;transform:translateY(22px) scale(.99)}to{opacity:1;transform:none}}
+.hero-in>*{animation-duration:1.1s;animation-timing-function:var(--ease)}
+.hero-img,.hero video{animation-duration:26s}
+@media(max-width:900px){
+header{inset:8px 8px auto 8px}
+nav{inset:0;padding-top:calc(var(--h) + 24px);background:rgba(7,7,10,.97);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);z-index:2;transition:transform .6s var(--ease)}
+nav a{font-size:24px;padding:12px 24px}
+.hero,.alt,footer{margin-left:8px;margin-right:8px;border-radius:28px}
+.hero{margin-top:8px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal,.hero-in>*{opacity:1;transform:none}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Prime Events","description":"Wedding events, church events and conferences, live production, studio and podcast production, and digital animation.","areaServed":"South Africa","email":"primeevents76@gmail.com"}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-GNTMCMHTRW"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-GNTMCMHTRW");</script>
 </head>
@@ -25,9 +267,7 @@
     <a class="logo" href="#home" aria-label="Prime Events home">PRIME<b>EVENTS</b></a>
     <button id="menuBtn" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span><span></span></button>
     <nav id="menu" aria-label="Main">
-      <a href="#about">About</a><a href="#services">Services</a><a href="#work">Our Work</a>
-      <a href="#equipment">Equipment</a><a href="#process">Process</a><a href="#clients">Clients</a>
-      <a href="#contact" class="navcta">Request a Quote</a>
+      <a href="#about">About</a><a href="#services">Services</a><a href="#work">Our Work</a><a href="#approach">Approach</a><a href="#contact" class="navcta">Request a Quote</a>
     </nav>
   </div>
 </header>
@@ -37,50 +277,80 @@
   <img class="hero-img" src="https://d3tzmkqmowd0b7.cloudfront.net/media/photos/20260909_191230.jpg" alt="" fetchpriority="high">
   <div class="shade"></div>
   <div class="hero-in">
-    <p class="eyebrow">Professional Event Production</p>
-    <h1>WE CREATE EXPERIENCES<br><em>THAT MOVE PEOPLE.</em></h1>
-    <p class="intro">Prime Events delivers lighting, sound, LED and video, staging and technical production for corporate events, concerts, weddings and live shows.</p>
+    <p class="eyebrow">Prime Events</p>
+    <h1>MORE THAN EVENTS.<br><em>WE CREATE EXPERIENCES</em><span class="sub">AND BRING IDEAS TO LIFE.</span></h1>
+    <p class="intro">Welcome to Prime Events, where creativity meets production. We bring ideas to life through event services, creative production, studio experiences and digital animation.</p>
     <div class="cta"><a class="btn solid" href="#work">Explore our work</a><a class="btn line" href="#contact">Request a quote</a></div>
   </div>
-  <ul class="tags" aria-label="Capabilities"><li>Lighting</li><li>Sound</li><li>Video</li><li>LED</li><li>Staging</li><li>Technical Production</li></ul>
+  <ul class="tags" aria-label="Our services"><li>Weddings</li><li>Church Events</li><li>Live Production</li><li>Studio &amp; Podcast</li><li>Digital Animation</li></ul>
 </section>
 
 <section id="about" class="sec">
-  <div class="wrap split">
-    <div class="reveal">
-      <p class="eyebrow">About Us</p>
-      <h2>PRODUCTION BUILT<br>ON PRECISION.</h2>
-      <p>Prime Events is a full event production company. We plan, supply, install and run the technical side of your event so the experience on the day feels seamless.</p>
-      <p class="ph">[Company background and founding story: to be supplied by Prime Events]</p>
+  <div class="wrap">
+    <p class="eyebrow">About Us</p><h2>CREATIVITY. PRODUCTION. EXPERIENCES.</h2>
+    <div class="split">
+      <div class="reveal">
+        <p>Prime Events is a creative events and production brand offering services across event experiences, studio production and digital creativity.</p>
+        <p>We work with individuals, churches, organisations and clients looking for creative solutions for their events and content projects.</p>
+        <p>Our work brings together event experiences, production services and digital storytelling under one brand.</p>
+        <p>We believe every event and creative idea deserves attention, thoughtful preparation and a professional approach.</p>
+      </div>
+      <div class="panel reveal">
+        <h3>Our Mission</h3><p>To bring ideas to life through creative event experiences, production services and digital storytelling.</p>
+        <h3>Our Vision</h3><p>To grow into a recognised creative production brand known for innovation, versatility and memorable experiences.</p>
+        <h3>Our Values</h3>
+        <ul class="ticks"><li><b>Creativity:</b> approaching every project with fresh ideas.</li><li><b>Professionalism:</b> maintaining a responsible and organised approach.</li><li><b>Quality:</b> paying attention to the details that matter.</li><li><b>Flexibility:</b> working with different project sizes and requirements.</li><li><b>Client satisfaction:</b> understanding and respecting each client's vision.</li></ul>
+      </div>
     </div>
-    <div class="panel reveal">
-      <h3>Mission</h3>
-      <p>To deliver reliable, high-quality technical production that lets every event make its impact.</p>
-      <h3>Capabilities</h3>
-      <ul class="ticks"><li>Lighting design and operation</li><li>Sound reinforcement</li><li>LED screens and video</li><li>Staging and rigging</li><li>Show-day technical management</li></ul>
+    <h2 style="margin-top:80px">WHY CHOOSE PRIME EVENTS?</h2>
+    <p class="lead2">One brand. Multiple creative possibilities.</p>
+    <div class="cards small">
+      <div class="card reveal"><h3>Versatile Services</h3><p>We bring together event services, studio production and digital creativity under one brand.</p></div>
+      <div class="card reveal"><h3>Flexible Solutions</h3><p>We consider projects of different sizes, from small private gatherings to larger productions.</p></div>
+      <div class="card reveal"><h3>Creative Approach</h3><p>We value fresh ideas and creative ways of bringing visions to life.</p></div>
+      <div class="card reveal"><h3>Attention to Detail</h3><p>We understand that preparation and presentation contribute to memorable experiences.</p></div>
+      <div class="card reveal"><h3>Client-Focused</h3><p>Every project begins with understanding what the client wants to achieve.</p></div>
     </div>
   </div>
 </section>
 
 <section id="services" class="sec alt">
   <div class="wrap">
-    <p class="eyebrow">Our Services</p><h2>WHAT WE PRODUCE.</h2>
-    <div class="cards">
-      <article class="card reveal"><span>01</span><h3>Lighting Production</h3><p>Stage, ambient and architectural lighting designed for your venue and programme.</p></article>
-      <article class="card reveal"><span>02</span><h3>Sound &amp; Audio</h3><p>Clear, powerful audio for speeches, live bands and dance floors.</p></article>
-      <article class="card reveal"><span>03</span><h3>LED Screens &amp; Video</h3><p>LED walls, projection, camera and live video for impact and visibility.</p></article>
-      <article class="card reveal"><span>04</span><h3>Staging &amp; Rigging</h3><p>Safe, well-built stages and rigging for productions of every size.</p></article>
-      <article class="card reveal"><span>05</span><h3>Technical Production</h3><p>Planning, crew and show management from load-in to load-out.</p></article>
-      <article class="card reveal"><span>06</span><h3>Equipment Hire</h3><p>Production equipment available for hire. <em class="ph">[Availability and terms to be confirmed]</em></p></article>
+    <p class="eyebrow">Our Services</p><h2>WHAT WE CREATE.</h2>
+    <div class="cards big">
+      <article class="card reveal"><span>01</span><h3>Wedding Events</h3><p class="tagl">Making your special moments memorable.</p>
+        <p>Every wedding tells a unique story. We help bring wedding celebrations to life through creative event services and production support.</p>
+        <p>Whether you are planning an intimate ceremony or a larger wedding celebration, we aim to contribute to an experience that reflects your vision.</p>
+        <p>Our wedding services may include event coordination, venue presentation, stage setup, lighting and production support, depending on the project requirements.</p></article>
+      <article class="card reveal"><span>02</span><h3>Church Events &amp; Conferences</h3><p class="tagl">Supporting gatherings that inspire and connect people.</p>
+        <p>We provide event-related creative and production support for churches, ministries and faith-based organisations.</p>
+        <p>From regular church gatherings and special services to conferences, conventions and larger ministry events, we understand the importance of creating an organised and engaging environment.</p>
+        <p>Our services may include stage presentation, lighting, sound, visual displays and technical production coordination.</p></article>
+      <article class="card reveal"><span>03</span><h3>Events &amp; Live Production</h3><p class="tagl">From small gatherings to big experiences.</p>
+        <p>Every event deserves thoughtful preparation and the right production approach.</p>
+        <p>We cater to different event sizes and occasions, including private celebrations, corporate gatherings, community events, launches and live productions.</p>
+        <p>We aim to help clients bring their events together through creative ideas, event services and production solutions suited to their requirements.</p></article>
+      <article class="card reveal"><span>04</span><h3>Studio &amp; Podcast Production</h3><p class="tagl">Your ideas deserve to be heard and seen.</p>
+        <p>We provide studio and podcast production services focused on helping individuals, organisations, churches and brands create engaging content.</p>
+        <p>Whether you are starting a podcast, recording conversations or developing digital content, we aim to help bring your ideas to life.</p>
+        <p>Our production offerings may include podcast recording, audio and video production, studio presentation and content creation.</p></article>
+      <article class="card reveal"><span>05</span><h3>Digital Animation &amp; Creative Content</h3><p class="tagl">Turning ideas into visual stories.</p>
+        <p>Prime Events extends beyond traditional events into digital creativity and animation.</p>
+        <p>We create digital animation concepts and visual storytelling experiences for educational, promotional, inspirational and creative projects.</p>
+        <p>Our creative services include 2D animation, animated storytelling, educational content, promotional animation and digital visual content.</p>
+        <p>We believe animation is a powerful way to communicate messages, share stories and engage audiences.</p></article>
     </div>
+    <div class="cta"><a class="btn solid" href="#contact">Request a quote</a></div>
   </div>
 </section>
 
 <section id="work" class="sec">
   <div class="wrap">
-    <p class="eyebrow">Our Work</p><h2>SELECTED PROJECTS.</h2>
+    <p class="eyebrow">Our Work</p><h2>IDEAS BROUGHT TO LIFE.</h2>
+    <p class="lead2">Explore the different creative areas of Prime Events.</p>
     <div class="filters" role="group" aria-label="Filter projects"></div>
     <div class="gallery" id="gallery"></div>
+    <p class="note ph">Our portfolio showcases selected projects, creative work and production highlights. [More project photos and videos to be supplied]</p>
     <div class="showcase reveal">
       <h3>VIDEO SHOWCASE</h3>
       <div class="video" id="video"><p>Showreel coming soon.</p><a class="btn line" target="_blank" rel="noopener" href="https://youtube.com/@effectivey?feature=shared">Watch on YouTube</a></div>
@@ -88,55 +358,31 @@
   </div>
 </section>
 
-<section id="equipment" class="sec alt">
+<section id="approach" class="sec alt">
   <div class="wrap">
-    <p class="eyebrow">Equipment</p><h2>THE TECHNOLOGY BEHIND THE SHOW.</h2>
-    <p class="note ph">[Equipment inventory and photos to be supplied by Prime Events]</p>
-    <div class="cards eq">
-      <div class="card reveal"><h3>Lighting</h3><p class="ph">[Fixtures and control: to be supplied]</p></div>
-      <div class="card reveal"><h3>Sound</h3><p class="ph">[Consoles, speakers, microphones: to be supplied]</p></div>
-      <div class="card reveal"><h3>LED &amp; Video</h3><p class="ph">[Screens, cameras, switchers: to be supplied]</p></div>
-      <div class="card reveal"><h3>Staging &amp; Rigging</h3><p class="ph">[Stages, trussing, rigging: to be supplied]</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="process" class="sec">
-  <div class="wrap">
-    <p class="eyebrow">Our Process</p><h2>HOW WE DELIVER.</h2>
+    <p class="eyebrow">Our Approach</p><h2>FROM YOUR IDEA TO THE FINAL EXPERIENCE.</h2>
     <ol class="steps">
-      <li class="reveal"><b>01</b><h3>Brief</h3><p>We learn your vision, venue, audience and budget.</p></li>
-      <li class="reveal"><b>02</b><h3>Plan</h3><p>Technical design, equipment lists and schedules.</p></li>
-      <li class="reveal"><b>03</b><h3>Prepare</h3><p>Equipment is checked, tested and loaded.</p></li>
-      <li class="reveal"><b>04</b><h3>Install</h3><p>Our crew rigs, programmes and rehearses on site.</p></li>
-      <li class="reveal"><b>05</b><h3>Execute</h3><p>We run the show live with a dedicated technical team.</p></li>
-      <li class="reveal"><b>06</b><h3>Strike</h3><p>Efficient pack-down and a post-event review.</p></li>
+      <li class="reveal"><b>01</b><h3>Discover</h3><p>We listen to your ideas and understand your vision, expectations and requirements.</p></li>
+      <li class="reveal"><b>02</b><h3>Plan</h3><p>We discuss the project and identify suitable creative and production solutions.</p></li>
+      <li class="reveal"><b>03</b><h3>Create</h3><p>We work towards bringing the agreed concept to life.</p></li>
+      <li class="reveal"><b>04</b><h3>Deliver</h3><p>We focus on the final experience and the quality of the agreed project.</p></li>
     </ol>
-  </div>
-</section>
-
-<section id="clients" class="sec alt">
-  <div class="wrap">
-    <p class="eyebrow">Clients &amp; Testimonials</p><h2>TRUSTED BY.</h2>
-    <div class="logos"><div class="ph">[Client logo]</div><div class="ph">[Client logo]</div><div class="ph">[Client logo]</div><div class="ph">[Client logo]</div></div>
-    <div class="cards">
-      <blockquote class="card reveal"><p class="ph">[Client testimonial to be supplied]</p><footer>[Client name, company]</footer></blockquote>
-      <blockquote class="card reveal"><p class="ph">[Client testimonial to be supplied]</p><footer>[Client name, company]</footer></blockquote>
-    </div>
   </div>
 </section>
 
 <section id="contact" class="sec">
   <div class="wrap">
-    <p class="eyebrow">Contact Us</p><h2>LET'S BUILD YOUR EVENT.</h2>
+    <p class="eyebrow">Let's Work Together</p><h2>HAVE AN IDEA? LET'S BRING IT TO LIFE.</h2>
     <div class="split">
       <div class="reveal">
-        <p>Tell us about your event and we'll respond with a tailored quotation.</p>
+        <p>Whether you are planning a wedding, organising a church conference, hosting an event, starting a podcast or developing an animation project, Prime Events would love to hear from you.</p>
+        <p>Tell us about your project, your vision and what you would like to achieve. Let's explore how we can work together.</p>
+        <h3 style="margin-top:26px">Contact Us</h3>
+        <p>For enquiries, bookings and project discussions:</p>
         <ul class="details">
+          <li><b>Email</b><a id="mailLink" href="mailto:primeevents76@gmail.com">primeevents76@gmail.com</a></li>
           <li><b>WhatsApp</b><a id="waLink" target="_blank" rel="noopener" href="https://wa.me/27602413571">Chat with us</a></li>
-          <li><b>Email</b><a id="mailLink" href="mailto:primeevents76@gmail.com">Email us</a></li>
-          <li><b>Phone</b><span class="ph">[Office number to be supplied]</span></li>
-          <li><b>Address</b><span class="ph">[Business address to be supplied]</span></li>
+          <li><b>Location</b><span>South Africa</span></li>
         </ul>
         <div class="social"><a target="_blank" rel="noopener" href="https://www.facebook.com/share/19MSEAdLJf/">Facebook</a><a target="_blank" rel="noopener" href="https://www.instagram.com/panda.2623559?stkn=ZWZjaXF1NWVlZ2Nv">Instagram</a><a target="_blank" rel="noopener" href="https://youtube.com/@effectivey?feature=shared">YouTube</a></div>
       </div>
@@ -146,15 +392,15 @@
           <div><label for="f-name">Full name *</label><input id="f-name" name="name" autocomplete="name" required></div>
           <div><label for="f-email">Email *</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
           <div><label for="f-phone">Phone *</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" required></div>
-          <div><label for="f-type">Event type *</label><select id="f-type" name="event_type" required><option value="">Select</option><option>Corporate event</option><option>Concert / live show</option><option>Wedding</option><option>Church event</option><option>Other</option></select></div>
-          <div><label for="f-date">Event date *</label><input id="f-date" name="date" type="date" required></div>
+          <div><label for="f-type">Project type *</label><select id="f-type" name="event_type" required><option value="">Select</option><option>Wedding</option><option>Church event / conference</option><option>Event / live production</option><option>Studio / podcast</option><option>Digital animation</option><option>Other</option></select></div>
+          <div><label for="f-date">Preferred date</label><input id="f-date" name="date" type="date"></div>
           <div><label for="f-guests">Expected guests</label><input id="f-guests" name="guests" type="number" min="1"></div>
-          <div class="full"><label for="f-venue">Venue / location *</label><input id="f-venue" name="venue" required></div>
+          <div class="full"><label for="f-venue">Venue / location</label><input id="f-venue" name="venue"></div>
           <fieldset class="full"><legend>Services needed *</legend>
-            <div class="chips"><label><input type="checkbox" name="svc" value="Lighting"> Lighting</label><label><input type="checkbox" name="svc" value="Sound"> Sound</label><label><input type="checkbox" name="svc" value="LED &amp; Video"> LED &amp; Video</label><label><input type="checkbox" name="svc" value="Staging"> Staging</label><label><input type="checkbox" name="svc" value="Technical production"> Technical production</label><label><input type="checkbox" name="svc" value="Equipment hire"> Equipment hire</label></div></fieldset>
-          <div class="full"><label for="f-msg">Event details</label><textarea id="f-msg" name="message"></textarea></div>
+            <div class="chips"><label><input type="checkbox" name="svc" value="Wedding events"> Wedding events</label><label><input type="checkbox" name="svc" value="Church events &amp; conferences"> Church events</label><label><input type="checkbox" name="svc" value="Events &amp; live production"> Live production</label><label><input type="checkbox" name="svc" value="Studio &amp; podcast"> Studio &amp; podcast</label><label><input type="checkbox" name="svc" value="Digital animation"> Digital animation</label></div></fieldset>
+          <div class="full"><label for="f-msg">Tell us about your project and vision</label><textarea id="f-msg" name="message"></textarea></div>
         </div>
-        <div class="cta"><button class="btn solid" type="submit" id="sendBtn">Send request</button><button class="btn line" type="button" id="waBtn">Send via WhatsApp</button></div>
+        <div class="cta"><button class="btn solid" type="submit" id="sendBtn">Request a quote</button><button class="btn line" type="button" id="waBtn">Send via WhatsApp</button></div>
         <p id="formMsg" role="status" aria-live="polite"></p>
       </form>
     </div>
@@ -175,19 +421,237 @@
 </section>
 </main>
 
-<footer><div class="logo">PRIME<b>EVENTS</b></div><p>© 2026 Prime Events. All rights reserved.</p><a href="#home">Back to home ↑</a></footer>
+<footer><div class="closing">YOUR VISION. OUR CREATIVITY. <em>ONE EXPERIENCE.</em></div><div class="logo">PRIME<b>EVENTS</b></div><p>Bringing events, productions and creative ideas to life.</p><p>© 2026 Prime Events. All rights reserved.</p><a href="#home">Back to home ↑</a></footer>
 <a class="wa" id="waFloat" target="_blank" rel="noopener" href="https://wa.me/27602413571" aria-label="Chat on WhatsApp">WhatsApp</a>
 
 <button id="chatBtn" aria-expanded="false" aria-controls="chatBox">💬 Ask Prime</button>
 <div id="chatBox" role="dialog" aria-label="Prime Events assistant">
   <div id="chatHead"><span>Prime Events Assistant</span><button id="chatClose" aria-label="Close chat">✕</button></div>
   <div id="chatMsgs" aria-live="polite"><p><strong>Assistant:</strong> Hi! Ask me about our services or getting a quote.</p></div>
-  <div id="chatQuick"><button type="button">Get a quote</button><button type="button">Lighting</button><button type="button">Sound</button><button type="button">LED &amp; Video</button><button type="button">Staging</button></div>
+  <div id="chatQuick"><button type="button">Get a quote</button><button type="button">Weddings</button><button type="button">Church events</button><button type="button">Studio &amp; podcast</button><button type="button">Animation</button></div>
   <form id="chatForm"><label for="chatIn" class="sr">Your question</label><input id="chatIn" placeholder="Type your question..." autocomplete="off"><button type="submit">Send</button></form>
 </div>
 
 <dialog id="lightbox" aria-label="Project image"><button id="lbClose" aria-label="Close">✕</button><img alt=""><p></p></dialog>
 
-<script src="script.js"></script>
+<script>
+/* =====================================================
+   PRIME EVENTS: CONFIGURATION (edit this block only)
+   ===================================================== */
+const CONFIG = {
+  whatsapp: "27602413571",                 // country code + number, no + or spaces
+  email: "primeevents76@gmail.com",
+  formEndpoint: "",                        // Formspree URL, e.g. "https://formspree.io/f/xxxxxxx". Empty = opens the visitor's email app instead
+  chatApi: "",                             // optional AI/RAG endpoint. Empty = built-in answers
+  heroVideo: "",                           // optional MP4 path, e.g. "assets/hero.mp4"
+  showreelEmbed: "",                       // optional, e.g. "https://www.youtube.com/embed/VIDEO_ID"
+  projects: [                              // replace with your real projects; img can be "" until you have a photo
+    { title: "Outdoor event production", cat: "Live Events", img: "https://d3tzmkqmowd0b7.cloudfront.net/media/photos/20260909_180951.jpg" },
+    { title: "Live event production", cat: "Live Events", img: "https://d3tzmkqmowd0b7.cloudfront.net/media/photos/20260909_191230.jpg" },
+    { title: "Event production", cat: "Live Events", img: "https://d3tzmkqmowd0b7.cloudfront.net/media/photos/20260506_160240.jpg" },
+    { title: "[Wedding project: to be supplied]", cat: "Weddings", img: "" },
+    { title: "[Church event: to be supplied]", cat: "Church Events", img: "" },
+    { title: "[Studio / podcast project: to be supplied]", cat: "Studio & Podcast", img: "" },
+    { title: "[Animation project: to be supplied]", cat: "Animation", img: "" }
+  ]
+};
+
+(() => {
+  "use strict";
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  /* Contact links from config */
+  const waBase = "https://wa.me/" + CONFIG.whatsapp;
+  ["waLink", "waFloat"].forEach(id => { $("#" + id).href = waBase; });
+  $("#mailLink").href = "mailto:" + CONFIG.email;
+  $("#mailLink").textContent = CONFIG.email;
+
+  /* Hero video (optional) */
+  if (CONFIG.heroVideo) {
+    const v = document.createElement("video");
+    Object.assign(v, { src: CONFIG.heroVideo, autoplay: true, muted: true, loop: true, playsInline: true });
+    v.setAttribute("aria-hidden", "true");
+    $(".hero").insertBefore(v, $(".shade"));
+  }
+  if (CONFIG.showreelEmbed) {
+    const f = document.createElement("iframe");
+    f.src = CONFIG.showreelEmbed; f.title = "Prime Events showreel"; f.loading = "lazy"; f.allowFullscreen = true;
+    $("#video").replaceChildren(f);
+  }
+
+  /* Header + mobile menu */
+  const header = $("header"), menu = $("#menu"), btn = $("#menuBtn");
+  const onScroll = () => header.classList.toggle("solid", scrollY > 40);
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  const setMenu = open => { menu.classList.toggle("open", open); btn.setAttribute("aria-expanded", open); };
+  btn.addEventListener("click", () => setMenu(!menu.classList.contains("open")));
+  $$("#menu a").forEach(a => a.addEventListener("click", () => setMenu(false)));
+  addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
+
+  /* Page router: one page at a time, switched by the #hash */
+  const PAGES = ["home", "about", "services", "work", "approach", "contact"];
+  const links = $$("#menu a:not(.navcta)");
+  function route() {
+    const raw = location.hash.slice(1);
+    if (raw && !PAGES.includes(raw)) return;       // ignore anchors like #main
+    const id = raw || "home";
+    $$("main > section").forEach(sec => {
+      const show = sec.id === id || (id === "contact" && sec.id === "newsletter");
+      sec.classList.toggle("off", !show);
+    });
+    links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + id));
+    document.title = (id === "home" ? "" : id[0].toUpperCase() + id.slice(1) + " | ") + "Prime Events";
+    window.scrollTo({ top: 0, behavior: "instant" });
+    $$(".reveal", $("#" + id)).forEach(el => el.classList.add("in"));
+  }
+  addEventListener("hashchange", route);
+  route();
+
+  /* Scroll reveal */
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  }), { threshold: .12 });
+  $$(".reveal").forEach((el, i) => { el.style.transitionDelay = (i % 3) * 90 + "ms"; io.observe(el); });
+
+  /* Portfolio: filters + lightbox */
+  const gallery = $("#gallery"), filters = $(".filters"), lb = $("#lightbox");
+  const cats = ["All", ...new Set(CONFIG.projects.map(p => p.cat))];
+  cats.forEach((c, i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = c; b.setAttribute("aria-pressed", i === 0);
+    b.addEventListener("click", () => {
+      $$("button", filters).forEach(x => x.setAttribute("aria-pressed", x === b));
+      $$(".proj", gallery).forEach(p => p.classList.toggle("hide", c !== "All" && p.dataset.cat !== c));
+    });
+    filters.appendChild(b);
+  });
+  CONFIG.projects.forEach(p => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "proj"; b.dataset.cat = p.cat;
+    const cap = document.createElement("span");
+    const sm = document.createElement("small"); sm.textContent = p.cat;
+    cap.append(sm, p.title);
+    if (p.img) {
+      b.setAttribute("aria-label", "Enlarge: " + p.title);
+      const img = new Image(); img.src = p.img; img.alt = p.title; img.loading = "lazy";
+      img.addEventListener("error", () => img.remove());
+      b.append(img, cap);
+      b.addEventListener("click", () => {
+        $("img", lb).src = p.img; $("img", lb).alt = p.title; $("p", lb).textContent = p.title + " · " + p.cat;
+        lb.showModal();
+      });
+    } else { b.append(cap); b.classList.add("empty"); b.setAttribute("aria-label", p.title); }
+    gallery.appendChild(b);
+  });
+  $("#lbClose").addEventListener("click", () => lb.close());
+  lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });
+
+  /* Quote / contact form */
+  const form = $("#quoteForm"), msg = $("#formMsg"), send = $("#sendBtn");
+  $("#f-date").min = new Date().toISOString().split("T")[0];
+  const say = (t, cls) => { msg.textContent = t; msg.className = cls || ""; };
+
+  function collect() {
+    const v = n => form.elements[n].value.trim();
+    return {
+      name: v("name"), email: v("email"), phone: v("phone"), event_type: v("event_type"),
+      date: v("date"), guests: v("guests"), venue: v("venue"), message: v("message"),
+      services: $$("input[name=svc]:checked", form).map(c => c.value).join(", ")
+    };
+  }
+  function validate(d) {
+    let first = null;
+    $$("[required]", form).forEach(f => {
+      const bad = !f.value.trim() || (f.type === "email" && !/^\S+@\S+\.\S+$/.test(f.value));
+      f.setAttribute("aria-invalid", bad);
+      if (bad && !first) first = f;
+    });
+    if (first) { say("Please complete the highlighted fields.", "err"); first.focus(); return false; }
+    if (!d.services) { say("Please choose at least one service.", "err"); return false; }
+    return true;
+  }
+  const summary = d => `Quote request - Prime Events
+Name: ${d.name}
+Email: ${d.email}
+Phone: ${d.phone}
+Event: ${d.event_type}
+Date: ${d.date}
+Guests: ${d.guests || "-"}
+Venue: ${d.venue}
+Services: ${d.services}
+Details: ${d.message || "-"}`;
+
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const d = collect();
+    if (!validate(d)) return;
+    send.disabled = true; say("Sending...");
+    try {
+      if (CONFIG.formEndpoint) {
+        const r = await fetch(CONFIG.formEndpoint, {
+          method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify(d)
+        });
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        say("Thank you! Your request has been sent. We'll be in touch shortly.", "ok");
+        form.reset();
+      } else {
+        location.href = "mailto:" + CONFIG.email + "?subject=" + encodeURIComponent("Quote request: " + d.event_type) + "&body=" + encodeURIComponent(summary(d));
+        say("Your email app has opened with the details. Press Send there to finish.", "ok");
+      }
+    } catch (err) {
+      console.error(err);
+      say("Sorry, that didn't send. Please use WhatsApp or email us directly.", "err");
+    } finally { send.disabled = false; }
+  });
+
+  $("#waBtn").addEventListener("click", () => {
+    const d = collect();
+    if (!validate(d)) return;
+    window.open(waBase + "?text=" + encodeURIComponent(summary(d)), "_blank", "noopener");
+    say("WhatsApp opened. Press Send there to finish.", "ok");
+  });
+
+  /* Chatbot: built-in answers, or your AI/RAG endpoint if CONFIG.chatApi is set */
+  const cBox = $("#chatBox"), cBtn = $("#chatBtn"), cMsgs = $("#chatMsgs"), cIn = $("#chatIn");
+  const toggleChat = open => { cBox.classList.toggle("open", open); cBtn.setAttribute("aria-expanded", open); if (open) cIn.focus(); };
+  cBtn.addEventListener("click", () => toggleChat(!cBox.classList.contains("open")));
+  $("#chatClose").addEventListener("click", () => toggleChat(false));
+  function say2(who, text) {
+    const p = document.createElement("p"), b = document.createElement("strong");
+    b.textContent = who + ": "; p.append(b, document.createTextNode(text));
+    cMsgs.appendChild(p); cMsgs.scrollTop = cMsgs.scrollHeight; return p;
+  }
+  const FAQ = [
+    [/quote|price|cost|how much|book/, "Open the Contact page and fill in the quote form, or send it straight to us on WhatsApp."],
+    [/wedding/, "We support weddings with event coordination, venue presentation, stage setup, lighting and production support, depending on your project."],
+    [/church|ministry|conference|convention/, "We support churches, ministries and conferences with stage presentation, lighting, sound, visual displays and technical coordination."],
+    [/podcast|studio|record/, "We offer studio and podcast production: podcast recording, audio and video production, studio presentation and content creation."],
+    [/anim|2d|cartoon|story/, "We create 2D animation, animated storytelling, educational and promotional animation and digital visual content."],
+    [/live|event|corporate|launch|community|party/, "We cater to private celebrations, corporate gatherings, community events, launches and live productions."],
+    [/light|sound|stage/, "Lighting, sound and stage setup are available as part of our wedding, church and live event production, depending on your needs."],
+    [/where|location|area/, "We are based in South Africa."],
+    [/contact|phone|whatsapp|email|call/, "WhatsApp +" + CONFIG.whatsapp + " or email " + CONFIG.email + "."]
+  ];
+  const local = q => { const h = FAQ.find(([r]) => r.test(q.toLowerCase())); return h ? h[1] : "Prime Events offers wedding events, church events and conferences, live production, studio and podcast production, and digital animation. WhatsApp us on +" + CONFIG.whatsapp + " for anything specific."; };
+  async function ask(q) {
+    say2("You", q);
+    const wait = say2("Assistant", "…");
+    let answer = null;
+    if (CONFIG.chatApi) {
+      try {
+        const r = await fetch(CONFIG.chatApi, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: q }) });
+        if (r.ok) { const d = await r.json(); answer = d.answer || d.response || d.message || null; }
+      } catch (err) { console.error(err); }
+    }
+    wait.lastChild.textContent = answer || local(q);
+    cMsgs.scrollTop = cMsgs.scrollHeight;
+  }
+  $("#chatForm").addEventListener("submit", e => { e.preventDefault(); const q = cIn.value.trim(); if (!q) return; cIn.value = ""; ask(q); });
+  $$("#chatQuick button").forEach(b => b.addEventListener("click", () => ask(b.textContent)));
+})();
+
+</script>
 </body>
 </html>
