@@ -150,3 +150,16 @@ nav.open{transform:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal,.hero-in>*{opacity:1;transform:none}}
 
 #newsletter{padding:70px 0;min-height:0}
+
+#chatBtn{position:fixed;left:16px;bottom:16px;z-index:90;background:var(--orange);color:#000;border:0;border-radius:50px;padding:13px 20px;font:700 15px Inter,Arial,sans-serif;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+#chatBox{display:none;position:fixed;left:16px;bottom:74px;z-index:95;width:340px;max-width:calc(100% - 32px);height:460px;max-height:calc(100svh - 100px);background:#fff;color:#111;border-radius:14px;flex-direction:column;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+#chatBox.open{display:flex}
+#chatHead{background:var(--black);color:var(--orange);padding:14px 16px;font-weight:700;display:flex;justify-content:space-between}
+#chatHead button{background:none;border:0;color:#fff;font-size:18px;cursor:pointer}
+#chatMsgs{flex:1;overflow-y:auto;padding:12px;font-size:14px}
+#chatMsgs p{margin-bottom:10px;white-space:pre-wrap}
+#chatQuick{display:flex;flex-wrap:wrap;gap:6px;padding:6px 10px}
+#chatQuick button{border:1px solid #ccc;background:#f4f4f4;border-radius:30px;padding:5px 11px;font-size:12px;cursor:pointer;color:#111}
+#chatForm{display:flex;gap:8px;padding:10px;border-top:1px solid #ddd}
+#chatForm input{flex:1;min-width:0;background:#fff;color:#111;border:1px solid #ccc;padding:10px}
+#chatForm button{background:var(--orange);border:0;border-radius:6px;font-weight:700;padding:0 14px;cursor:pointer}
