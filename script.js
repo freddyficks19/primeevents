@@ -50,12 +50,24 @@ const CONFIG = {
   $$("#menu a").forEach(a => a.addEventListener("click", () => setMenu(false)));
   addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
 
-  /* Active nav link */
+  /* Page router: one page at a time, switched by the #hash */
+  const PAGES = ["home", "about", "services", "work", "equipment", "process", "clients", "contact"];
   const links = $$("#menu a:not(.navcta)");
-  const spy = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
-  }), { rootMargin: "-45% 0px -50% 0px" });
-  $$("main section[id]").forEach(s => spy.observe(s));
+  function route() {
+    const raw = location.hash.slice(1);
+    if (raw && !PAGES.includes(raw)) return;       // ignore anchors like #main
+    const id = raw || "home";
+    $$("main > section").forEach(sec => {
+      const show = sec.id === id || (id === "contact" && sec.id === "newsletter");
+      sec.classList.toggle("off", !show);
+    });
+    links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + id));
+    document.title = (id === "home" ? "" : id[0].toUpperCase() + id.slice(1) + " | ") + "Prime Events";
+    window.scrollTo({ top: 0, behavior: "instant" });
+    $$(".reveal", $("#" + id)).forEach(el => el.classList.add("in"));
+  }
+  addEventListener("hashchange", route);
+  route();
 
   /* Scroll reveal */
   const io = new IntersectionObserver(es => es.forEach(e => {
