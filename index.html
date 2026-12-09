@@ -254,6 +254,26 @@ nav a{font-size:24px;padding:12px 24px}
 .hero{margin-top:8px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal,.hero-in>*{opacity:1;transform:none}}
+
+/* ===== Photo styling ===== */
+.hero-img{opacity:0;transition:opacity 1.8s ease;animation:none}
+.hero-img.on{opacity:1;animation:zoom 14s ease-out forwards}
+.mosaic{display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:1fr 1fr;gap:12px;height:clamp(260px,46vw,480px);margin-bottom:50px}
+.mosaic img{width:100%;height:100%;object-fit:cover;border-radius:26px;background:var(--graphite2)}
+.mosaic img:first-child{grid-row:1/3}
+.mosaic img:only-child{grid-column:1/3}
+.cimg{aspect-ratio:16/10;border-radius:20px;margin-bottom:22px;overflow:hidden;background:radial-gradient(circle at 25% 20%,rgba(255,90,0,.55),transparent 55%),linear-gradient(145deg,var(--graphite2),#0c0c11);border:1px solid var(--line)}
+.cimg img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.card:hover .cimg img{transform:scale(1.06)}
+.proj img,.shot img{filter:saturate(1.08) contrast(1.03)}
+.hero .shade{background:linear-gradient(90deg,rgba(7,7,10,.88),rgba(7,7,10,.35) 70%,rgba(7,7,10,.55)),linear-gradient(transparent 55%,rgba(7,7,10,.95))}
+
+/* ===== Social icons ===== */
+.social.icons{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}
+.social.icons a{width:52px;height:52px;padding:0;display:grid;place-items:center;border-radius:50%;background:var(--graphite2);border:1px solid var(--line);color:#fff}
+.social.icons svg{width:22px;height:22px}
+.social.icons a:hover{background:var(--orange);border-color:var(--orange);color:#000;transform:translateY(-4px);box-shadow:0 12px 26px rgba(255,90,0,.3)}
+footer .social.icons{justify-content:center;margin:20px 0}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Prime Events","description":"Wedding events, church events and conferences, live production, studio and podcast production, and digital animation.","areaServed":"South Africa","email":"primeevents76@gmail.com"}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-GNTMCMHTRW"></script>
@@ -274,7 +294,7 @@ nav a{font-size:24px;padding:12px 24px}
 
 <main id="main">
 <section id="home" class="hero">
-  <img class="hero-img" src="https://d3tzmkqmowd0b7.cloudfront.net/media/photos/20260909_191230.jpg" alt="" fetchpriority="high">
+  <img class="hero-img on" decoding="async" src="https://d3tzmkqmowd0b7.cloudfront.net/media/photos/20260909_191230.jpg" alt="" fetchpriority="high">
   <div class="shade"></div>
   <div class="hero-in">
     <p class="eyebrow">Prime Events</p>
@@ -288,6 +308,7 @@ nav a{font-size:24px;padding:12px 24px}
 <section id="about" class="sec">
   <div class="wrap">
     <p class="eyebrow">About Us</p><h2>CREATIVITY. PRODUCTION. EXPERIENCES.</h2>
+    <div class="mosaic reveal" id="aboutMosaic"></div>
     <div class="split">
       <div class="reveal">
         <p>Prime Events is a creative events and production brand offering services across event experiences, studio production and digital creativity.</p>
@@ -318,23 +339,23 @@ nav a{font-size:24px;padding:12px 24px}
   <div class="wrap">
     <p class="eyebrow">Our Services</p><h2>WHAT WE CREATE.</h2>
     <div class="cards big">
-      <article class="card reveal"><span>01</span><h3>Wedding Events</h3><p class="tagl">Making your special moments memorable.</p>
+      <article class="card reveal"><div class="cimg" data-svc="wedding"></div><span>01</span><h3>Wedding Events</h3><p class="tagl">Making your special moments memorable.</p>
         <p>Every wedding tells a unique story. We help bring wedding celebrations to life through creative event services and production support.</p>
         <p>Whether you are planning an intimate ceremony or a larger wedding celebration, we aim to contribute to an experience that reflects your vision.</p>
         <p>Our wedding services may include event coordination, venue presentation, stage setup, lighting and production support, depending on the project requirements.</p></article>
-      <article class="card reveal"><span>02</span><h3>Church Events &amp; Conferences</h3><p class="tagl">Supporting gatherings that inspire and connect people.</p>
+      <article class="card reveal"><div class="cimg" data-svc="church"></div><span>02</span><h3>Church Events &amp; Conferences</h3><p class="tagl">Supporting gatherings that inspire and connect people.</p>
         <p>We provide event-related creative and production support for churches, ministries and faith-based organisations.</p>
         <p>From regular church gatherings and special services to conferences, conventions and larger ministry events, we understand the importance of creating an organised and engaging environment.</p>
         <p>Our services may include stage presentation, lighting, sound, visual displays and technical production coordination.</p></article>
-      <article class="card reveal"><span>03</span><h3>Events &amp; Live Production</h3><p class="tagl">From small gatherings to big experiences.</p>
+      <article class="card reveal"><div class="cimg" data-svc="live"></div><span>03</span><h3>Events &amp; Live Production</h3><p class="tagl">From small gatherings to big experiences.</p>
         <p>Every event deserves thoughtful preparation and the right production approach.</p>
         <p>We cater to different event sizes and occasions, including private celebrations, corporate gatherings, community events, launches and live productions.</p>
         <p>We aim to help clients bring their events together through creative ideas, event services and production solutions suited to their requirements.</p></article>
-      <article class="card reveal"><span>04</span><h3>Studio &amp; Podcast Production</h3><p class="tagl">Your ideas deserve to be heard and seen.</p>
+      <article class="card reveal"><div class="cimg" data-svc="studio"></div><span>04</span><h3>Studio &amp; Podcast Production</h3><p class="tagl">Your ideas deserve to be heard and seen.</p>
         <p>We provide studio and podcast production services focused on helping individuals, organisations, churches and brands create engaging content.</p>
         <p>Whether you are starting a podcast, recording conversations or developing digital content, we aim to help bring your ideas to life.</p>
         <p>Our production offerings may include podcast recording, audio and video production, studio presentation and content creation.</p></article>
-      <article class="card reveal"><span>05</span><h3>Digital Animation &amp; Creative Content</h3><p class="tagl">Turning ideas into visual stories.</p>
+      <article class="card reveal"><div class="cimg" data-svc="animation"></div><span>05</span><h3>Digital Animation &amp; Creative Content</h3><p class="tagl">Turning ideas into visual stories.</p>
         <p>Prime Events extends beyond traditional events into digital creativity and animation.</p>
         <p>We create digital animation concepts and visual storytelling experiences for educational, promotional, inspirational and creative projects.</p>
         <p>Our creative services include 2D animation, animated storytelling, educational content, promotional animation and digital visual content.</p>
@@ -384,7 +405,7 @@ nav a{font-size:24px;padding:12px 24px}
           <li><b>WhatsApp</b><a id="waLink" target="_blank" rel="noopener" href="https://wa.me/27602413571">Chat with us</a></li>
           <li><b>Location</b><span>South Africa</span></li>
         </ul>
-        <div class="social"><a target="_blank" rel="noopener" href="https://www.facebook.com/share/19MSEAdLJf/">Facebook</a><a target="_blank" rel="noopener" href="https://www.instagram.com/panda.2623559?stkn=ZWZjaXF1NWVlZ2Nv">Instagram</a><a target="_blank" rel="noopener" href="https://youtube.com/@effectivey?feature=shared">YouTube</a></div>
+        <h3 style="margin:26px 0 12px">Follow us</h3><div class="social icons" aria-label="Prime Events on social media"><a href="https://www.facebook.com/share/19MSEAdLJf/" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a><a href="https://www.instagram.com/panda.2623559?stkn=ZWZjaXF1NWVlZ2Nv" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a><a href="https://youtube.com/@effectivey?feature=shared" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a><a href="https://wa.me/27602413571" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a><a href="mailto:primeevents76@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 8 9 6 9-6"/></svg></a></div>
       </div>
       <form id="quoteForm" class="panel reveal" novalidate>
         <h3>Request a Quote</h3>
@@ -421,7 +442,7 @@ nav a{font-size:24px;padding:12px 24px}
 </section>
 </main>
 
-<footer><div class="closing">YOUR VISION. OUR CREATIVITY. <em>ONE EXPERIENCE.</em></div><div class="logo">PRIME<b>EVENTS</b></div><p>Bringing events, productions and creative ideas to life.</p><p>© 2026 Prime Events. All rights reserved.</p><a href="#home">Back to home ↑</a></footer>
+<footer><div class="closing">YOUR VISION. OUR CREATIVITY. <em>ONE EXPERIENCE.</em></div><div class="logo">PRIME<b>EVENTS</b></div><div class="social icons" aria-label="Prime Events on social media"><a href="https://www.facebook.com/share/19MSEAdLJf/" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a><a href="https://www.instagram.com/panda.2623559?stkn=ZWZjaXF1NWVlZ2Nv" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a><a href="https://youtube.com/@effectivey?feature=shared" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a><a href="https://wa.me/27602413571" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a><a href="mailto:primeevents76@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 8 9 6 9-6"/></svg></a></div><p>Bringing events, productions and creative ideas to life.</p><p>© 2026 Prime Events. All rights reserved.</p><a href="#home">Back to home ↑</a></footer>
 <a class="wa" id="waFloat" target="_blank" rel="noopener" href="https://wa.me/27602413571" aria-label="Chat on WhatsApp">WhatsApp</a>
 
 <button id="chatBtn" aria-expanded="false" aria-controls="chatBox">💬 Ask Prime</button>
@@ -445,6 +466,21 @@ const CONFIG = {
   chatApi: "",                             // optional AI/RAG endpoint. Empty = built-in answers
   heroVideo: "",                           // optional MP4 path, e.g. "assets/hero.mp4"
   showreelEmbed: "",                       // optional, e.g. "https://www.youtube.com/embed/VIDEO_ID"
+  images: {                                // upload photos to GitHub (same folder as index.html) and type the file names here, e.g. "wedding.jpg"
+    hero: [                                // rotating photos on the home screen
+      "https://d3tzmkqmowd0b7.cloudfront.net/media/photos/20260909_191230.jpg",
+      "https://d3tzmkqmowd0b7.cloudfront.net/media/photos/20260909_180951.jpg",
+      "https://d3tzmkqmowd0b7.cloudfront.net/media/photos/20260506_160240.jpg"
+    ],
+    about: [                               // photo collage on the About page (1 to 3 photos)
+      "https://d3tzmkqmowd0b7.cloudfront.net/media/photos/20260909_180951.jpg",
+      "https://d3tzmkqmowd0b7.cloudfront.net/media/photos/20260506_160240.jpg",
+      "https://d3tzmkqmowd0b7.cloudfront.net/media/photos/20260909_191230.jpg"
+    ],
+    services: {                            // one photo per service card; "" shows a soft gradient until you add one
+      wedding: "", church: "", live: "https://d3tzmkqmowd0b7.cloudfront.net/media/photos/20260909_191230.jpg", studio: "", animation: ""
+    }
+  },
   projects: [                              // replace with your real projects; img can be "" until you have a photo
     { title: "Outdoor event production", cat: "Live Events", img: "https://d3tzmkqmowd0b7.cloudfront.net/media/photos/20260909_180951.jpg" },
     { title: "Live event production", cat: "Live Events", img: "https://d3tzmkqmowd0b7.cloudfront.net/media/photos/20260909_191230.jpg" },
@@ -479,6 +515,43 @@ const CONFIG = {
     f.src = CONFIG.showreelEmbed; f.title = "Prime Events showreel"; f.loading = "lazy"; f.allowFullscreen = true;
     $("#video").replaceChildren(f);
   }
+
+  /* Photos: hero slideshow, About collage, service card images */
+  const IMG = CONFIG.images || {};
+  const heroEl = $(".hero-img");
+  if (heroEl && IMG.hero && IMG.hero.length) {
+    heroEl.src = IMG.hero[0];
+    const slides = [heroEl];
+    IMG.hero.slice(1).forEach(u => {
+      const s = new Image(); s.className = "hero-img"; s.alt = ""; s.decoding = "async"; s.src = u;
+      s.addEventListener("error", () => s.remove());
+      heroEl.after(s); slides.push(s);
+    });
+    let cur = 0;
+    if (slides.length > 1 && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+      setInterval(() => {
+        if (document.hidden) return;
+        const live = slides.filter(s => s.isConnected);
+        if (live.length < 2) return;
+        const nxt = live[(live.indexOf(slides[cur]) + 1) % live.length];
+        slides[cur].classList.remove("on"); nxt.classList.add("on"); cur = slides.indexOf(nxt);
+      }, 6500);
+    }
+  }
+  const mosaic = $("#aboutMosaic");
+  (IMG.about || []).slice(0, 3).forEach(u => {
+    const i = new Image(); i.src = u; i.alt = "Prime Events"; i.loading = "lazy"; i.decoding = "async";
+    i.addEventListener("error", () => i.remove());
+    mosaic.appendChild(i);
+  });
+  if (!mosaic.children.length) mosaic.remove();
+  $$(".cimg").forEach(box => {
+    const u = (IMG.services || {})[box.dataset.svc];
+    if (!u) return;
+    const i = new Image(); i.src = u; i.alt = ""; i.loading = "lazy"; i.decoding = "async";
+    i.addEventListener("error", () => i.remove());
+    box.appendChild(i);
+  });
 
   /* Header + mobile menu */
   const header = $("header"), menu = $("#menu"), btn = $("#menuBtn");
