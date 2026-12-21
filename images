@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="1600" height="1040">
+  <title>Prime Events</title>
+  <path d="M165 62 L282 62 L338 106 Z" fill="#F7860E"/>
+  <path d="M178 96 L272 101 L334 134 Z" fill="#F7860E"/>
+  <path fill="#FFFFFF" fill-rule="evenodd" d="M300 70 L430 70 C495 70 535 105 535 150 C535 195 495 230 430 230 L335 230 L310 305 L235 305 Z M355 125 L420 125 C442 125 455 136 455 150 C455 164 442 175 420 175 L341 175 Z"/>
+  <path d="M322 308 C425 288 545 245 562 160 C572 220 505 285 345 322 Z" fill="#F7860E"/>
+  <path d="M580 38 Q585 80 628 86 Q585 92 580 134 Q575 92 532 86 Q575 80 580 38 Z" fill="#F7860E"/>
+  <circle cx="552" cy="140" r="5" fill="#F7860E"/>
+  <circle cx="532" cy="118" r="3" fill="#F7860E"/>
+  <text x="400" y="412" text-anchor="middle" font-family="Montserrat, 'Arial Black', 'Segoe UI', Arial, sans-serif" font-weight="900" font-size="118" letter-spacing="6" fill="#FFFFFF">PRIME</text>
+  <rect x="150" y="458" width="100" height="5" rx="2.5" fill="#F7860E"/>
+  <rect x="550" y="458" width="100" height="5" rx="2.5" fill="#F7860E"/>
+  <text x="404" y="474" text-anchor="middle" font-family="Montserrat, 'Segoe UI', Arial, sans-serif" font-weight="600" font-size="36" letter-spacing="16" fill="#FFFFFF">EVENTS</text>
+</svg>
