@@ -4,7 +4,7 @@
 const CONFIG = {
   whatsapp: "27602413571",                 // country code + number, no + or spaces
   email: "primeevents76@gmail.com",
-  formEndpoint: "https://freddy12.pythonanywhere.com/quote",                        // Formspree URL, e.g. "https://formspree.io/f/xxxxxxx". Empty = opens the visitor's email app instead
+  formEndpoint: "",                        // Formspree URL, e.g. "https://formspree.io/f/xxxxxxx". Empty = opens the visitor's email app instead
   chatApi: "",                             // optional AI/RAG endpoint. Empty = built-in answers
   heroVideo: "",                           // optional MP4 path, e.g. "assets/hero.mp4"
   showreelEmbed: "",                       // optional, e.g. "https://www.youtube.com/embed/VIDEO_ID"
