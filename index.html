@@ -841,7 +841,13 @@ footer .social.icons{justify-content:center;margin:20px 0}
 <section id="newsletter" class="sec alt">
   <div class="wrap news reveal">
     <h2>STAY IN THE LOOP.</h2><p>Production news, project updates and offers from Prime Events.</p>
-    <a class="btn solid" href="https://eepurl.com/iUYHG6" target="_blank" rel="noopener">Subscribe</a>
+    <form id="newsForm" method="post" target="_blank" action="https://github.us4.list-manage.com/subscribe/post?u=29f771e7038dacb0e748f56e6&amp;id=564063e16f&amp;f_id=004655e3f0">
+      <label for="n-email" class="sr">Email address</label>
+      <input id="n-email" type="email" name="EMAIL" placeholder="Your email address" autocomplete="email" required>
+      <input type="text" name="FNAME" placeholder="First name" aria-label="First name" autocomplete="given-name">
+      <div aria-hidden="true" style="position:absolute;left:-5000px"><input type="text" name="b_29f771e7038dacb0e748f56e6_564063e16f" tabindex="-1" value=""></div>
+      <button class="btn solid" type="submit">Subscribe</button>
+    </form>
   </div>
 </section>
 </main>
