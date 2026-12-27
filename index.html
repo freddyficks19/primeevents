@@ -298,7 +298,7 @@ footer .social.icons{justify-content:center;margin:20px 0}
 
 <main id="main">
 <section id="home" class="hero">
-  <img class="hero-img on" decoding="async" src="https://d3tzmkqmowd0b7.cloudfront.net/media/photos/20260909_191230.jpg" alt="" fetchpriority="high">
+  <img class="hero-img on" decoding="async" src="images/hero-reception.jpg" alt="" fetchpriority="high">
   <div class="shade"></div>
   <div class="hero-in">
     <p class="eyebrow">Prime Events</p>
@@ -429,6 +429,270 @@ footer .social.icons{justify-content:center;margin:20px 0}
         <p id="formMsg" role="status" aria-live="polite"></p>
       </form>
     </div>
+
+<div id="estimate" class="pe-calc" aria-labelledby="pe-calc-title">
+  <style>
+    .pe-calc {
+      --pe-surface: #1d1d25;
+      --pe-field: #07070a;
+      --pe-line: #2b2b35;
+      --pe-text: #ffffff;
+      --pe-muted: #a9a9b6;
+      --pe-accent: #ff5a00;
+      --pe-accent-ink: #000000;
+      font-family: inherit;
+      color: var(--pe-text);
+      padding: 90px 0 0;
+    }
+    .pe-calc *, .pe-calc *::before, .pe-calc *::after { box-sizing: border-box; }
+    .pe-calc__wrap { max-width: 980px; margin: 0 auto; }
+    .pe-calc h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); margin: 0 0 14px; }
+    .pe-calc__lead { color: var(--pe-muted); max-width: 56ch; margin: 0 0 32px; line-height: 1.6; }
+    .pe-calc__wrap { max-width: none; }
+    .pe-calc__grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; align-items: start; }
+    .pe-calc__form { display: grid; gap: 20px; }
+    .pe-calc label, .pe-calc legend { display: block; font-weight: 600; font-size: 1rem; letter-spacing: 0; text-transform: none; color: var(--pe-text); margin-bottom: 8px; }
+    .pe-calc select, .pe-calc input[type="number"] {
+      width: 100%; padding: 13px 14px; font: inherit; color: var(--pe-text);
+      background: var(--pe-field); border: 1px solid var(--pe-line); border-radius: 16px;
+    }
+    .pe-calc select:focus-visible, .pe-calc input:focus-visible, .pe-calc button:focus-visible {
+      outline: 2px solid var(--pe-accent); outline-offset: 2px;
+    }
+    .pe-calc fieldset { border: 0; padding: 0; margin: 0; }
+    .pe-calc__checks { display: grid; gap: 10px; }
+    .pe-calc__check {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 14px; border: 1px solid var(--pe-line); border-radius: 16px;
+      background: var(--pe-field); cursor: pointer; font-weight: 400; margin: 0;
+    }
+    .pe-calc__check span:last-child { color: var(--pe-muted); font-size: 0.9rem; white-space: nowrap; }
+    .pe-calc__check input { accent-color: var(--pe-accent); width: 18px; height: 18px; margin-right: 10px; }
+    .pe-calc__check > span:first-child { display: flex; align-items: center; }
+    .pe-calc [hidden] { display: none !important; }
+    .pe-calc__result {
+      position: sticky; top: 90px; padding: 28px; background: var(--pe-surface);
+      border: 1px solid var(--pe-line); border-top: 3px solid var(--pe-accent); border-radius: 28px;
+    }
+    .pe-calc__label { color: var(--pe-muted); margin: 0 0 4px; }
+    .pe-calc__price { font-size: clamp(2.2rem, 6vw, 3.2rem); font-weight: 700; line-height: 1.05; margin: 0 0 6px; color: var(--pe-accent); }
+    .pe-calc__note { color: var(--pe-muted); font-size: 0.88rem; line-height: 1.5; margin: 0 0 20px; }
+    .pe-calc__lines { list-style: none; padding: 0; margin: 0 0 22px; border-top: 1px solid var(--pe-line); }
+    .pe-calc__lines li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--pe-line); font-size: 0.95rem; }
+    .pe-calc__lines li span:last-child { white-space: nowrap; }
+    .pe-calc__actions { display: grid; gap: 10px; }
+    .pe-calc__btn {
+      display: block; text-align: center; text-decoration: none; cursor: pointer; font: inherit; font-weight: 600;
+      padding: 14px 16px; border-radius: 999px; border: 1px solid var(--pe-accent);
+      background: var(--pe-accent); color: var(--pe-accent-ink);
+    }
+    .pe-calc__btn--ghost { background: transparent; color: var(--pe-text); border-color: var(--pe-line); }
+    .pe-calc__status { min-height: 1.2em; font-size: 0.88rem; color: var(--pe-muted); margin: 0; }
+    @media (max-width: 760px) {
+      .pe-calc__grid { grid-template-columns: 1fr; }
+      .pe-calc__result { position: static; }
+    }
+  </style>
+
+  <div class="pe-calc__wrap">
+    <h2 id="pe-calc-title">Get a price estimate</h2>
+    <p class="pe-calc__lead">Choose your event and add what you need. You will see a starting price straight away. We confirm the final quote once we know your date, venue and plans.</p>
+
+    <div class="pe-calc__grid">
+      <div class="pe-calc__form">
+        <div>
+          <label for="pe-service">What are you planning?</label>
+          <select id="pe-service"></select>
+        </div>
+
+        <div data-group="events">
+          <label for="pe-guests">How many guests?</label>
+          <select id="pe-guests"></select>
+        </div>
+
+        <div data-group="hours">
+          <label for="pe-hours" id="pe-hours-label">Extra hours</label>
+          <input id="pe-hours" type="number" min="0" max="24" step="1" value="0" inputmode="numeric">
+        </div>
+
+        <div data-group="blocks" hidden>
+          <label for="pe-blocks">Video length in 30-second blocks</label>
+          <input id="pe-blocks" type="number" min="1" max="20" step="1" value="1" inputmode="numeric">
+        </div>
+
+        <fieldset data-group="events">
+          <legend>What do you need?</legend>
+          <div class="pe-calc__checks" id="pe-addons"></div>
+        </fieldset>
+
+        <div data-group="travel">
+          <label class="pe-calc__check" for="pe-travel">
+            <span><input id="pe-travel" type="checkbox">Venue is outside Johannesburg</span>
+            <span id="pe-travel-price"></span>
+          </label>
+        </div>
+      </div>
+
+      <aside class="pe-calc__result" aria-live="polite">
+        <p class="pe-calc__label">Estimated price</p>
+        <p class="pe-calc__price" id="pe-total">R0</p>
+        <p class="pe-calc__note">This is a starting price, not a final quote.</p>
+        <ul class="pe-calc__lines" id="pe-lines"></ul>
+        <div class="pe-calc__actions">
+          <a class="pe-calc__btn" id="pe-wa" href="#" target="_blank" rel="noopener">Send this estimate on WhatsApp</a>
+          <a class="pe-calc__btn pe-calc__btn--ghost" id="pe-mail" href="#">Email this estimate</a>
+          <button class="pe-calc__btn pe-calc__btn--ghost" id="pe-copy" type="button">Copy estimate</button>
+          <p class="pe-calc__status" id="pe-status" role="status"></p>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      /* ============ EDIT YOUR PRICES HERE ============ */
+      var PRICES = {
+        whatsappNumber: "27602413571",
+        email: "primeevents76@gmail.com",
+
+        // type "event" = guests, extra hours, add-ons and travel apply
+        // type "studio" = extra hours and travel apply
+        // type "animation" = priced per 30-second block
+        services: [
+          { id: "party",     name: "Party",                        base: 5000,  type: "event" },
+          { id: "wedding",   name: "Wedding",                      base: 12000, type: "event" },
+          { id: "church",    name: "Church event or conference",   base: 10000, type: "event" },
+          { id: "corporate", name: "Corporate event or live production", base: 15000, type: "event" },
+          { id: "studio",    name: "Studio or podcast session (2 hours)", base: 1500, type: "studio" },
+          { id: "animation", name: "Digital animation (per 30 seconds)",  base: 3000, type: "animation" }
+        ],
+        extraHour: { event: 1000, studio: 500 },
+        guests: [
+          { label: "Under 100 guests",  price: 0 },
+          { label: "100 to 300 guests", price: 2000 },
+          { label: "Over 300 guests",   price: 5000 }
+        ],
+        addons: [
+          { id: "sound",    name: "Sound",                price: 2500 },
+          { id: "lighting", name: "Lighting",             price: 3000 },
+          { id: "stage",    name: "Stage setup",          price: 3500 },
+          { id: "video",    name: "Video or photo coverage", price: 4000 }
+        ],
+        travel: 1500
+      };
+      /* ================================================ */
+
+      var $ = function (id) { return document.getElementById(id); };
+      var money = function (n) { return "R" + n.toLocaleString("en-ZA").replace(/\u00a0/g, " "); };
+
+      var serviceEl = $("pe-service"), guestsEl = $("pe-guests"), hoursEl = $("pe-hours"),
+          blocksEl = $("pe-blocks"), travelEl = $("pe-travel"), addonsEl = $("pe-addons");
+      var currentText = "";
+
+      PRICES.services.forEach(function (s) {
+        var o = document.createElement("option");
+        o.value = s.id; o.textContent = s.name + " (from " + money(s.base) + ")";
+        serviceEl.appendChild(o);
+      });
+      PRICES.guests.forEach(function (g, i) {
+        var o = document.createElement("option");
+        o.value = i; o.textContent = g.label;
+        guestsEl.appendChild(o);
+      });
+      PRICES.addons.forEach(function (a) {
+        var l = document.createElement("label");
+        l.className = "pe-calc__check";
+        var left = document.createElement("span");
+        var cb = document.createElement("input");
+        cb.type = "checkbox"; cb.value = a.id; cb.className = "pe-addon";
+        left.appendChild(cb); left.appendChild(document.createTextNode(a.name));
+        var right = document.createElement("span");
+        right.textContent = "+" + money(a.price);
+        l.appendChild(left); l.appendChild(right);
+        addonsEl.appendChild(l);
+      });
+      $("pe-travel-price").textContent = "+" + money(PRICES.travel);
+
+      function service() {
+        return PRICES.services.filter(function (s) { return s.id === serviceEl.value; })[0];
+      }
+      function whole(el, min, max) {
+        var v = parseInt(el.value, 10);
+        if (isNaN(v)) v = min;
+        return Math.max(min, Math.min(max, v));
+      }
+
+      function update() {
+        var s = service(), type = s.type;
+        var show = function (group, on) {
+          Array.prototype.forEach.call(document.querySelectorAll('#estimate [data-group="' + group + '"]'), function (el) { el.hidden = !on; });
+        };
+        show("events", type === "event");
+        show("hours", type === "event" || type === "studio");
+        show("blocks", type === "animation");
+        show("travel", type === "event" || type === "studio");
+
+        var lines = [], total = 0;
+        var add = function (label, amount) { lines.push([label, amount]); total += amount; };
+
+        if (type === "animation") {
+          var blocks = whole(blocksEl, 1, 20);
+          add(blocks + " × 30 seconds of animation", s.base * blocks);
+        } else {
+          add(s.name.replace(/ \(.*\)/, ""), s.base);
+        }
+
+        if (type === "event" || type === "studio") {
+          var hours = whole(hoursEl, 0, 24);
+          if (hours > 0) add(hours + " extra hour" + (hours > 1 ? "s" : ""), hours * PRICES.extraHour[type]);
+          if (travelEl.checked) add("Travel outside Johannesburg", PRICES.travel);
+        }
+        if (type === "event") {
+          var g = PRICES.guests[parseInt(guestsEl.value, 10)] || PRICES.guests[0];
+          if (g.price > 0) add(g.label, g.price);
+          PRICES.addons.forEach(function (a) {
+            var cb = addonsEl.querySelector('input[value="' + a.id + '"]');
+            if (cb && cb.checked) add(a.name, a.price);
+          });
+        }
+
+        $("pe-hours-label").textContent = type === "studio" ? "Extra studio hours" : "Extra hours beyond the standard package";
+        $("pe-total").textContent = "From " + money(total);
+
+        var ul = $("pe-lines");
+        ul.textContent = "";
+        lines.forEach(function (row) {
+          var li = document.createElement("li");
+          var a = document.createElement("span"); a.textContent = row[0];
+          var b = document.createElement("span"); b.textContent = money(row[1]);
+          li.appendChild(a); li.appendChild(b); ul.appendChild(li);
+        });
+
+        var text = "Hi Prime Events, I used your price estimator.\n\n" +
+          "Service: " + s.name + "\n" +
+          lines.map(function (r) { return "- " + r[0] + ": " + money(r[1]); }).join("\n") +
+          "\n\nEstimated price: from " + money(total) + "\n\nMy preferred date and venue: ";
+        currentText = text;
+        $("pe-wa").href = "https://wa.me/" + PRICES.whatsappNumber + "?text=" + encodeURIComponent(text);
+        $("pe-mail").href = "mailto:" + PRICES.email + "?subject=" + encodeURIComponent("Quote request: " + s.name) + "&body=" + encodeURIComponent(text);
+      }
+
+      $("pe-copy").addEventListener("click", function () {
+        var status = $("pe-status");
+        var done = function (ok) { status.textContent = ok ? "Estimate copied." : "Copy failed. Select the text and copy it yourself."; };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(currentText).then(function () { done(true); }, function () { done(false); });
+        } else { done(false); }
+      });
+
+      document.getElementById("estimate").addEventListener("input", update);
+      document.getElementById("estimate").addEventListener("change", update);
+      update();
+    })();
+  </script>
+</div>
+
+
   </div>
 </section>
 
@@ -472,7 +736,7 @@ const CONFIG = {
   showreelEmbed: "",                       // optional, e.g. "https://www.youtube.com/embed/VIDEO_ID"
   images: {                                // upload photos to GitHub (same folder as index.html) and type the file names here, e.g. "wedding.jpg"
     hero: [                                // rotating photos on the home screen
-      "https://d3tzmkqmowd0b7.cloudfront.net/media/photos/20260909_191230.jpg",
+      "images/hero-reception.jpg",
       "https://d3tzmkqmowd0b7.cloudfront.net/media/photos/20260909_180951.jpg",
       "https://d3tzmkqmowd0b7.cloudfront.net/media/photos/20260506_160240.jpg"
     ],
@@ -482,16 +746,19 @@ const CONFIG = {
       "https://d3tzmkqmowd0b7.cloudfront.net/media/photos/20260909_191230.jpg"
     ],
     services: {                            // one photo per service card; "" shows a soft gradient until you add one
-      wedding: "", church: "", live: "https://d3tzmkqmowd0b7.cloudfront.net/media/photos/20260909_191230.jpg", studio: "", animation: ""
+      wedding: "images/gold-bow-chair-covers.jpg", church: "images/outdoor-ceremony-chairs.jpg", live: "https://d3tzmkqmowd0b7.cloudfront.net/media/photos/20260909_191230.jpg", studio: "images/audio-mixer-cables.jpg", animation: ""
     }
   },
   projects: [                              // replace with your real projects; img can be "" until you have a photo
     { title: "Outdoor event production", cat: "Live Events", img: "https://d3tzmkqmowd0b7.cloudfront.net/media/photos/20260909_180951.jpg" },
     { title: "Live event production", cat: "Live Events", img: "https://d3tzmkqmowd0b7.cloudfront.net/media/photos/20260909_191230.jpg" },
     { title: "Event production", cat: "Live Events", img: "https://d3tzmkqmowd0b7.cloudfront.net/media/photos/20260506_160240.jpg" },
-    { title: "[Wedding project: to be supplied]", cat: "Weddings", img: "" },
+    { title: "Candlelit reception", cat: "Weddings", img: "images/candlelit-reception.jpg" },
+    { title: "Outdoor ceremony", cat: "Weddings", img: "images/outdoor-ceremony-chairs.jpg" },
+    { title: "Table and chair styling", cat: "Weddings", img: "images/gold-bow-chair-covers.jpg" },
+    { title: "Celebration moments", cat: "Weddings", img: "images/bouquet-celebration.jpg" },
     { title: "[Church event: to be supplied]", cat: "Church Events", img: "" },
-    { title: "[Studio / podcast project: to be supplied]", cat: "Studio & Podcast", img: "" },
+    { title: "Sound equipment", cat: "Studio & Podcast", img: "images/audio-mixer-cables.jpg" },
     { title: "[Animation project: to be supplied]", cat: "Animation", img: "" }
   ]
 };
