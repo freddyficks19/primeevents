@@ -1,0 +1,44 @@
+/* Prime Events: app-only layout (used when html has class "app") */
+html.app body{padding:calc(60px + env(safe-area-inset-top,0px)) 0 calc(84px + env(safe-area-inset-bottom,0px));user-select:none;overscroll-behavior:none}
+html.app input,html.app textarea{user-select:text}
+html.app header,html.app footer,html.app #newsletter,html.app .wa,html.app #chatBtn,html.app .skip,html.app .hero>:not(.app-home){display:none!important}
+.appbar,.tabbar{position:fixed;left:0;right:0;z-index:100;background:#101016}
+.appbar{top:0;height:calc(60px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 18px 0;display:flex;align-items:center;justify-content:space-between;font:800 24px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:1px}
+.appbar img{height:44px}
+.tabbar{bottom:0;display:flex;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+.tabbar a{flex:1;text-align:center;text-decoration:none;font-size:11px;font-weight:600;color:var(--mute)}
+.tabbar i{display:block;font-style:normal;font-size:22px;line-height:1.5;border-radius:99px;margin:0 8px}
+.tabbar a.on{color:var(--orange)}
+.tabbar a.on i{background:rgba(255,90,0,.22)}
+html.app .hero{display:block;min-height:0;margin:0;border-radius:0}
+.app-home{padding:14px}
+.banner{height:190px;border-radius:22px;display:flex;align-items:flex-end;padding:18px;background:linear-gradient(transparent,rgba(0,0,0,.9)),url(live-concert-crowd.jpg) center/cover;font:800 34px/1 "Barlow Condensed",sans-serif;text-transform:uppercase}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.tiles a,.tiles button{display:block;text-align:left;text-decoration:none;color:#fff;background:var(--graphite2);border:1px solid var(--line);border-radius:22px;padding:18px;font:700 16px Inter,sans-serif;cursor:pointer}
+.tiles i{display:block;font-style:normal;font-size:30px;margin-bottom:8px}
+.tiles .main{background:var(--orange);color:#000;border-color:var(--orange)}
+html.app .sec{padding:18px 0 24px;min-height:0}
+html.app .alt{margin:0;border-radius:0;background:none}
+html.app h2{font-size:32px;margin-bottom:18px}
+html.app h2[style]{margin-top:30px!important}
+html.app .wrap{padding:0 14px}
+html.app .card,html.app .panel,html.app .steps li{padding:18px}
+html.app .split{gap:18px}
+html.app .mosaic{height:200px;margin-bottom:20px}
+html.app #services .card span,html.app #services .card p:not(.tagl){display:none}
+html.app #services .card.open p{display:block}
+html.app #services .card h3::after{content:" ＋";color:var(--orange)}
+html.app #services .card.open h3::after{content:" －"}
+html.app .cimg{margin-bottom:12px}
+html.app .filters{flex-wrap:nowrap;overflow-x:auto}
+html.app .filters button{flex:none}
+html.app .gallery{grid-template-columns:1fr 1fr;gap:8px}
+html.app .proj{aspect-ratio:1;border-radius:16px}
+html.app .proj span{font-size:15px;padding:30px 10px 10px}
+.seg{display:flex;gap:6px;margin:0 14px 18px;background:var(--graphite2);border-radius:99px;padding:5px}
+.seg button{flex:1;border:0;border-radius:99px;padding:11px;background:none;color:#fff;font:600 14px Inter,sans-serif}
+.seg button.on{background:var(--orange);color:#000}
+html.app #contact:not(.est) #estimate,html.app #contact.est .split,html.app #contact.est .wrap>h2,html.app #contact.est .wrap>.eyebrow{display:none}
+html.app #estimate{padding-top:0}
+.menu-list a{display:block;padding:17px;margin:0 14px 8px;border-radius:18px;background:var(--graphite2);text-decoration:none;font-weight:600}
+html.app #chatBox{bottom:calc(80px + env(safe-area-inset-bottom,0px))}
